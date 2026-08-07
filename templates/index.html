@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}SkinNova | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <h1>Healthy Skin Starts with the Right Care</h1>
+            <p>SkinNova helps you understand your unique skin type and build a routine that actually works — simple, personalized, and grounded in real skincare science.</p>
+            <div class="hero-buttons">
+                <a href="/quiz" class="btn-primary">Start Skin Assessment</a>
+                <a href="#features" class="btn-secondary">Explore Products</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <svg class="hero-illustration" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="200" cy="390" rx="130" ry="18" fill="#F7E4EA"/>
+                <rect x="140" y="150" width="120" height="200" rx="26" fill="#FFFFFF" stroke="#E89BB3" stroke-width="2.5"/>
+                <rect x="160" y="100" width="80" height="60" rx="14" fill="#D97A9A"/>
+                <rect x="178" y="70" width="44" height="40" rx="10" fill="#E89BB3"/>
+                <path d="M170 190c0 0 30 20 60 0" stroke="#D97A9A" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="200" cy="250" r="26" fill="#F7E4EA"/>
+                <path d="M200 236c8 8 8 20 0 28-8-8-8-20 0-28z" fill="#D97A9A"/>
+                <path d="M90 260c10-30 30-45 55-50" stroke="#E89BB3" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M310 240c-12-28-32-42-56-48" stroke="#E89BB3" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="82" cy="255" r="6" fill="#E89BB3"/>
+                <circle cx="318" cy="234" r="5" fill="#D97A9A"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="skin-types" id="skin-types">
+    <span class="eyebrow">Find Your Match</span>
+    <h2>Know Your Skin Type</h2>
+    <p class="section-text">
+        Understanding your skin type is the first step towards building a healthy skincare routine.
+    </p>
+
+    <div class="skin-container">
+        <a class="skin-card" href="{{ url_for('normal') }}">
+            <div class="skin-icon">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#D97A9A" stroke-width="1.6"/><path d="M8 12h8" stroke="#D97A9A" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Normal Skin</h3>
+            <p>Balanced skin with minimal concerns and a healthy glow.</p>
+            <span class="skin-btn">Learn More</span>
+        </a>
+
+        <a class="skin-card" href="{{ url_for('dry') }}">
+            <div class="skin-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3s6 7 6 11.5A6 6 0 1 1 6 14.5C6 10 12 3 12 3z" stroke="#D97A9A" stroke-width="1.6"/></svg>
+            </div>
+            <h3>Dry Skin</h3>
+            <p>Feels tight, rough, and needs extra hydration.</p>
+            <span class="skin-btn">Learn More</span>
+        </a>
+
+        <a class="skin-card" href="{{ url_for('oily') }}">
+            <div class="skin-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 5.6L19 10l-5.2 1.4L12 17l-1.8-5.6L5 10l5.2-1.4L12 3z" stroke="#D97A9A" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Oily Skin</h3>
+            <p>Produces excess oil and is more prone to acne.</p>
+            <span class="skin-btn">Learn More</span>
+        </a>
+
+        <a class="skin-card" href="{{ url_for('combination') }}">
+            <div class="skin-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M32 6v52" stroke="none"/><path d="M9 4C9 4 5 12 5 17c0 4 2 7 4 7s4-3 4-7c0-5-4-13-4-13z" stroke="#D97A9A" stroke-width="1.6" transform="translate(3 -2)"/></svg>
+            </div>
+            <h3>Combination Skin</h3>
+            <p>Oily in the T-zone but dry on the cheeks.</p>
+            <span class="skin-btn">Learn More</span>
+        </a>
+    </div>
+</section>
+{% endblock %}

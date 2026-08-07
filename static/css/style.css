@@ -1,0 +1,48 @@
+@import url('navbar.css');
+@import url('hero.css');
+@import url('about.css');
+@import url('features.css');
+@import url('cards.css');
+@import url('footer.css');
+@import url('buttons.css');
+@import url('skin-detail.css');
+@import url('quiz.css');
+@import url('result.css');
+@import url('products.css');
+@import url('product-details.css');
+@import url('contact.css');
+@import url('skintypes.css');
+@import url('responsive.css');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#fdf7f8;
+}
+
+.page-shell{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+    background:linear-gradient(135deg, #fff5f8 0%, #fdf7f8 100%);
+}
+
+.page-shell h1{
+    color:#ff4f81;
+    margin-bottom:15px;
+}
+
+.page-shell p{
+    color:#555;
+    margin-bottom:20px;
+    max-width:600px;
+}
