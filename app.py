@@ -1,10 +1,13 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
+from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
 import os
 import psycopg2
 
 app = Flask(__name__)
 load_dotenv()
+
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 #database connection
 conn = psycopg2.connect(
@@ -41,8 +44,97 @@ def combination():
 def quiz():
     return render_template("quiz.html")
 
-@app.route("/result", methods=["POST"])
+@app.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "GET":
+        return render_template("register.html")
+
+    username = request.form.get("username")
+    email = request.form.get("email")
+    password = request.form.get("password")
+
+    # Basic validation
+    if not username or not email or not password:
+        return "All fields are required."
+
+    # Check whether email already exists
+    cursor.execute(
+        "SELECT id FROM users WHERE email = %s",
+        (email,)
+    )
+
+    existing_user = cursor.fetchone()
+
+    if existing_user:
+        return "An account with this email already exists."
+
+    # Hash the password
+    hashed_password = generate_password_hash(password)
+
+    # Insert the new user
+    cursor.execute(
+        """
+        INSERT INTO users (username, email, password)
+        VALUES (%s, %s, %s)
+        """,
+        (username, email, hashed_password)
+    )
+
+    conn.commit()
+
+    return "Registration successful!"
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    if request.method == "GET":
+        return render_template("login.html")
+
+    email = request.form.get("email")
+    password = request.form.get("password")
+
+    # Find the user by email
+    cursor.execute(
+        "SELECT id, username, email, password FROM users WHERE email = %s",
+        (email,)
+    )
+
+    user = cursor.fetchone()
+
+    # Check whether the user exists
+    if not user:
+        return "Invalid email or password."
+
+    # Get the stored password hash
+    stored_password = user[3]
+
+    # Compare entered password with stored hash
+    if not check_password_hash(stored_password, password):
+        return "Invalid email or password."
+
+    session["user_id"] = user[0]
+    session["username"] = user[1]
+
+    return f"Login successful! Welcome, {user[1]}"
+
+@app.route("/profile-test")
+def profile_test():
+
+    if "user_id" not in session:
+        return "You are not logged in."
+
+    return f"Logged in as {session['username']} (User ID: {session['user_id']})"
+
+@app.route("/logout")
+def logout():
+
+    session.clear()
+
+    return "You have been logged out."
+
 def result():
+    
     q1 = request.form.get("q1")
     q2 = request.form.get("q2")
     q3 = request.form.get("q3")

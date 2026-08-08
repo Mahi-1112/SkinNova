@@ -11,15 +11,54 @@
     <nav class="navbar">
         <a href="{{ url_for('home') }}" class="brand">SkinNova</a>
         <ul class="nav-links">
-            <li class="nav-item">
-    <a class="nav-link" href="/products">Products</a>
-</li>
-            <li><a href="{{ url_for('home') }}">Home</a></li>
-            <li><a href="{{ url_for('about') }}">About</a></li>
-             <li><a href="{{ url_for('contact') }}">contact</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="{{ url_for('skintypes') }}">SkinTypes</a></li>
-        </ul>
+
+    <li class="nav-item">
+        <a class="nav-link" href="/products">Products</a>
+    </li>
+
+    <li>
+        <a href="{{ url_for('home') }}">Home</a>
+    </li>
+
+    <li>
+        <a href="{{ url_for('about') }}">About</a>
+    </li>
+
+    <li>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </li>
+
+    <li>
+        <a href="#features">Features</a>
+    </li>
+
+    <li>
+        <a href="{{ url_for('skintypes') }}">SkinTypes</a>
+    </li>
+
+    {% if session.get("user_id") %}
+
+        <li>
+            <a href="/profile">Profile</a>
+        </li>
+
+        <li>
+            <a href="/logout">Logout</a>
+        </li>
+
+    {% else %}
+
+        <li>
+            <a href="/login">Login</a>
+        </li>
+
+        <li>
+            <a href="/register">Register</a>
+        </li>
+
+    {% endif %}
+
+</ul>
     </nav>
 
     <main>
