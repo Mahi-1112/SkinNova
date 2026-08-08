@@ -1,14 +1,17 @@
 from flask import Flask, render_template, request
+from dotenv import load_dotenv
+import os
+import psycopg2
 
 app = Flask(__name__)
+load_dotenv()
 
 #database connection
-import psycopg2
 conn = psycopg2.connect(
     host="localhost",
     database="skinnova_db",
     user="postgres",
-    password="palak@1910"
+    password=os.getenv("DB_PASSWORD")
 )
 
 cursor = conn.cursor()
