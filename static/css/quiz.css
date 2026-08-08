@@ -190,3 +190,67 @@
         grid-template-columns:1fr 1fr;
     }
 }
+
+/* =========================
+   QUIZ PAGE POLISH
+========================= */
+
+.quiz-wrap {
+    width: 100%;
+    min-height: 100vh;
+    padding: 110px 20px 70px;
+    background: #fff9f8;
+}
+
+.quiz-wrap .quiz-card {
+    width: 100%;
+}
+
+
+/* Better question spacing */
+
+.quiz-question + .quiz-question {
+    padding-top: 8px;
+}
+
+
+/* Smooth option interaction */
+
+.quiz-option {
+    user-select: none;
+}
+
+.quiz-option:active {
+    transform: scale(0.99);
+}
+
+
+/* Submit button */
+
+.quiz-submit-btn {
+    cursor: pointer;
+}
+
+
+/* Mobile improvements */
+
+@media (max-width: 600px) {
+
+    .quiz-wrap {
+        padding: 95px 15px 50px;
+    }
+
+    .quiz-card {
+        margin-bottom: 30px;
+    }
+
+    .quiz-question h3 {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .quiz-submit-btn {
+        width: 100%;
+        padding: 14px 25px;
+    }
+}

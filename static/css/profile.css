@@ -1,0 +1,319 @@
+/* =========================
+   PROFILE PAGE
+========================= */
+
+.profile-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 110px 30px 70px;
+    min-height: calc(100vh - 80px);
+}
+
+.profile-page h1 {
+    text-align: center;
+    color: #2c2c2c;
+    font-size: 38px;
+    margin-bottom: 40px;
+}
+
+/* Profile card */
+
+.profile-card {
+    background: #ffffff;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid #f0dce3;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.profile-card h2 {
+    color: #d97a9a;
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.profile-info p {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 18px;
+    background: #fff9f8;
+    border-radius: 12px;
+    color: #555;
+    margin: 0;
+}
+
+.profile-info strong {
+    color: #2c2c2c;
+}
+
+/* Profile buttons */
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.profile-actions a {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.profile-actions .primary {
+    background: #d97a9a;
+    color: white;
+}
+
+.profile-actions .primary:hover {
+    background: #c6688a;
+    transform: translateY(-2px);
+}
+
+.profile-actions .secondary {
+    border: 1px solid #d97a9a;
+    color: #d97a9a;
+    background: white;
+}
+
+.profile-actions .secondary:hover {
+    background: #d97a9a;
+    color: white;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .profile-page {
+        padding: 100px 18px 50px;
+    }
+
+    .profile-page h1 {
+        font-size: 30px;
+    }
+
+    .profile-card {
+        padding: 25px 20px;
+    }
+
+    .profile-info p {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions a {
+        text-align: center;
+    }
+}
+
+/* =========================
+   PROFILE PAGE SECTIONS
+========================= */
+
+body {
+    background: #fff9f8;
+}
+
+
+/* Page heading */
+
+body > main > h1 {
+    padding-top: 110px;
+    text-align: center;
+    color: #2c2c2c;
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+
+/* Profile card */
+
+.profile-card {
+    width: calc(100% - 40px);
+    max-width: 650px;
+    margin: 0 auto 30px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid #f0dce3;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.profile-card h2 {
+    color: #d97a9a;
+    margin-bottom: 25px;
+}
+
+.profile-card p {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 18px;
+    margin: 10px 0;
+    background: #fff9f8;
+    border-radius: 10px;
+    color: #555;
+}
+
+.profile-card a,
+.allergies-section > a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 24px;
+    background: #d97a9a;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.profile-card a:hover,
+.allergies-section > a:hover {
+    background: #c6688a;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   ALLERGIES
+========================= */
+
+.allergies-section {
+    width: calc(100% - 40px);
+    max-width: 650px;
+    margin: 0 auto 35px;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid #f0dce3;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.allergies-section h2 {
+    color: #2c2c2c;
+    margin-bottom: 20px;
+}
+
+.allergies-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 15px;
+    max-width: 450px;
+}
+
+.allergies-section li {
+    padding: 12px 18px;
+    margin-bottom: 8px;
+    background: #fff9f8;
+    border-radius: 10px;
+    color: #555;
+}
+
+
+/* =========================
+   ASSESSMENT HISTORY
+========================= */
+
+.assessment-history {
+    width: calc(100% - 40px);
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 35px 0 80px;
+}
+
+.assessment-history > h2 {
+    text-align: center;
+    color: #2c2c2c;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+
+/* Individual assessment */
+
+.assessment-card {
+    background: #ffffff;
+    border: 1px solid #f0dce3;
+    border-radius: 18px;
+    padding: 25px 30px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    transition: 0.25s ease;
+}
+
+.assessment-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(217, 122, 154, 0.12);
+}
+
+.assessment-card h3 {
+    color: #d97a9a;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.assessment-card p {
+    color: #666;
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.assessment-card p:last-child {
+    color: #444;
+    font-weight: 600;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    body > main > h1 {
+        padding-top: 95px;
+        font-size: 30px;
+    }
+
+    .profile-card,
+    .allergies-section {
+        width: calc(100% - 30px);
+        padding: 25px 20px;
+    }
+
+    .profile-card p {
+        flex-direction: column;
+        gap: 5px;
+        text-align: left;
+    }
+
+    .assessment-history {
+        width: calc(100% - 30px);
+        padding-bottom: 50px;
+    }
+
+    .assessment-card {
+        padding: 22px 18px;
+    }
+}

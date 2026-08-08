@@ -1,87 +1,170 @@
+/* =========================
+   SKIN TYPES SECTION
+========================= */
+
 .skin-types {
-    background: #fff9f8;
-    padding: 80px 10%;
+    background: linear-gradient(
+        180deg,
+        #fff9f8 0%,
+        #fff5f7 100%
+    );
+
+    padding: 90px 10%;
     text-align: center;
 }
 
+
+/* =========================
+   SECTION LABEL
+========================= */
+
 .skin-types .eyebrow {
     display: inline-block;
+
     font-size: 13px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #D97A9A;
+
+    color: #d97a9a;
     font-weight: 700;
+
     margin-bottom: 14px;
 }
+
+
+/* =========================
+   SECTION HEADING
+========================= */
 
 .skin-types h2 {
     font-size: 40px;
     color: #2c2c2c;
+
     margin-bottom: 15px;
+
+    letter-spacing: -0.5px;
 }
 
+
 .section-text {
-    color: #555;
+    color: #666;
+
     max-width: 700px;
-    margin: auto;
-    margin-bottom: 50px;
+
+    margin: 0 auto 50px;
+
     font-size: 18px;
+    line-height: 1.7;
 }
+
+
+/* =========================
+   CARD GRID
+========================= */
 
 .skin-container {
     display: grid;
+
     grid-template-columns: repeat(4, minmax(0, 1fr));
+
     gap: 28px;
+
     max-width: 1200px;
+
     margin: 0 auto;
+
     align-items: stretch;
 }
+
+
+/* =========================
+   SKIN CARD
+========================= */
 
 .skin-card {
     width: 100%;
     min-height: 300px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     text-align: center;
+
     text-decoration: none;
     color: inherit;
+
     background: #ffffff;
+
     border-radius: 22px;
+
     padding: 40px 28px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
-    border: 1px solid transparent;
-    transition: 0.35s ease;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.05);
+
+    border: 1px solid #f8e7ec;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
 }
 
+
+/* =========================
+   CARD HOVER
+========================= */
+
 .skin-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 18px 34px rgba(217, 122, 154, 0.22);
-    border-color: #F0C4D2;
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 18px 34px rgba(217, 122, 154, 0.18);
+
+    border-color: #f0c4d2;
 }
+
+
+/* =========================
+   ICON
+========================= */
 
 .skin-icon {
     width: 64px;
     height: 64px;
+
     margin-bottom: 22px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #F7E4EA;
+
+    background: #f7e4ea;
+
     border-radius: 50%;
-    transition: 0.35s ease;
+
+    transition:
+        background 0.35s ease,
+        transform 0.35s ease;
 }
 
+
 .skin-card:hover .skin-icon {
-    background: #D97A9A;
+    background: #d97a9a;
+    transform: scale(1.05);
 }
+
 
 .skin-icon svg {
     width: 28px;
     height: 28px;
-    stroke: #D97A9A;
-    transition: 0.35s ease;
+
+    stroke: #d97a9a;
+
+    transition: stroke 0.35s ease;
 }
+
 
 .skin-card:hover .skin-icon svg,
 .skin-card:hover .skin-icon svg path,
@@ -89,32 +172,57 @@
     stroke: #ffffff;
 }
 
+
+/* =========================
+   CARD CONTENT
+========================= */
+
 .skin-card h3 {
     color: #2c2c2c;
+
     font-size: 20px;
     font-weight: 700;
+
     margin-bottom: 12px;
 }
 
+
 .skin-card p {
     color: #555;
+
     font-size: 15px;
     line-height: 1.6;
+
     margin-bottom: 26px;
+
     flex-grow: 1;
 }
 
+
+/* =========================
+   LEARN MORE BUTTON
+========================= */
+
 .skin-btn {
     display: inline-block;
+
     padding: 11px 28px;
-    background: #D97A9A;
+
+    background: #d97a9a;
     color: #fff;
+
     border-radius: 30px;
+
     font-size: 14px;
     font-weight: 600;
-    transition: 0.3s;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
 }
 
+
 .skin-card:hover .skin-btn {
-    background: #C6688A;
+    background: #c6688a;
+    transform: translateY(-2px);
 }

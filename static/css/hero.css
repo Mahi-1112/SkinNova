@@ -1,38 +1,75 @@
+/* =========================
+   HERO SECTION
+========================= */
+
 .hero {
-    background: #FFF9F8;
-    padding: 110px 8% 90px;
+    background: linear-gradient(
+        135deg,
+        #fff9f8 0%,
+        #fff4f7 55%,
+        #fdf7f8 100%
+    );
+
+    padding: 130px 8% 90px;
     overflow: hidden;
 }
+
+
+/* =========================
+   HERO LAYOUT
+========================= */
 
 .hero-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 60px;
+
+    gap: 70px;
+
     max-width: 1200px;
     margin: 0 auto;
 }
+
+
+/* =========================
+   HERO TEXT
+========================= */
 
 .hero-text {
     flex: 1;
     max-width: 560px;
 }
 
+
 .hero-text h1 {
     font-size: 48px;
-    color: #1c1c1c;
+    color: #252525;
+
     line-height: 1.15;
+
     margin-bottom: 22px;
+
     font-weight: 700;
+
+    letter-spacing: -0.5px;
 }
 
+
 .hero-text p {
-    color: #555;
+    color: #666;
+
     font-size: 18px;
     line-height: 1.7;
+
     margin-bottom: 36px;
+
     max-width: 480px;
 }
+
+
+/* =========================
+   HERO BUTTONS
+========================= */
 
 .hero-buttons {
     display: flex;
@@ -40,22 +77,47 @@
     flex-wrap: wrap;
 }
 
+
+/* =========================
+   HERO ILLUSTRATION
+========================= */
+
 .hero-visual {
     flex: 1;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     max-width: 460px;
 }
+
 
 .hero-illustration {
     width: 100%;
     max-width: 400px;
     height: auto;
+
     animation: heroFloat 4s ease-in-out infinite;
+
+    filter: drop-shadow(
+        0 15px 25px rgba(217, 122, 154, 0.12)
+    );
 }
 
+
+/* =========================
+   FLOATING ANIMATION
+========================= */
+
 @keyframes heroFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-14px);
+    }
+
 }

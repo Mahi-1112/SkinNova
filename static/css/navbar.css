@@ -1,32 +1,104 @@
+/* =========================
+   NAVBAR
+========================= */
+
 .navbar {
     position: fixed;
-    top:auto;
-    left:0;
+    top: 0;
+    left: 0;
     width: 100%;
     z-index: 1000;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 60px;
-    background: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    padding: 18px 60px;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid #f3dce3;
+    box-shadow: 0 4px 18px rgba(217, 122, 154, 0.08);
 }
 
+
+/* =========================
+   BRAND
+========================= */
+
 .brand {
-    color: #ff4f81;
-    font-size: 1.5rem;
+    color: #d97a9a;
+    font-size: 1.6rem;
     font-weight: 700;
     text-decoration: none;
+
+    letter-spacing: 0.5px;
+
+    transition: color 0.3s ease;
 }
+
+.brand:hover {
+    color: #b85f7f;
+}
+
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
 
 .nav-links {
     display: flex;
+    align-items: center;
+
     list-style: none;
-    gap: 25px;
+
+    gap: 28px;
+
+    margin: 0;
+    padding: 0;
 }
 
+
 .nav-links a {
+    position: relative;
+
     text-decoration: none;
-    color: #333;
+    color: #444;
+
+    font-size: 0.95rem;
     font-weight: 600;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Hover underline */
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 2px;
+
+    background: #d97a9a;
+    border-radius: 10px;
+
+    transition: width 0.3s ease;
+}
+
+
+.nav-links a:hover {
+    color: #d97a9a;
+}
+
+
+.nav-links a:hover::after {
+    width: 100%;
 }

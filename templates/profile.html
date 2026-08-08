@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>My Profile</h1>
+
+<div class="profile-card">
+
+    <h2>Welcome, {{ user[1] }}!</h2>
+
+    <p>
+        <strong>Username:</strong>
+        {{ user[1] }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ user[2] }}
+    </p>
+
+    <a href="/edit-profile">Edit Profile</a>
+
+</div>
+
+<div class="allergies-section">
+
+    <h2>My Allergies</h2>
+
+    {% if allergies %}
+
+        <ul>
+            {% for allergy in allergies %}
+                <li>{{ allergy[1] }}</li>
+            {% endfor %}
+        </ul>
+
+    {% else %}
+
+        <p>No allergies added yet.</p>
+
+    {% endif %}
+
+    <a href="/edit-allergies">Edit Allergies</a>
+
+</div>
+
+<div class="assessment-history">
+
+    <h2>Assessment History</h2>
+
+    {% if assessments %}
+
+        {% for assessment in assessments %}
+
+            <div class="assessment-card">
+
+                <h3>{{ assessment[1] }}</h3>
+
+                <p>
+                    Taken on:
+                    {{ assessment[6].strftime('%d %B %Y, %I:%M %p') }}
+                </p>
+
+                <p>
+                    Dry: {{ assessment[2] }}
+                    |
+                    Oily: {{ assessment[3] }}
+                    |
+                    Normal: {{ assessment[4] }}
+                    |
+                    Combination: {{ assessment[5] }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You haven't taken the skin assessment yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

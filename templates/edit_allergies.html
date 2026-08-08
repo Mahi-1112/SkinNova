@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <h1>My Allergies</h1>
+
+    <p>Select any ingredients you are allergic or sensitive to:</p>
+
+    <form method="POST" action="/edit-allergies">
+
+        {% for allergy in all_allergies %}
+
+            <div>
+                <input
+                    type="checkbox"
+                    id="allergy-{{ allergy[0] }}"
+                    name="allergies"
+                    value="{{ allergy[0] }}"
+                    {% if allergy[0] in selected_allergies %}
+                        checked
+                    {% endif %}
+                >
+
+                <label for="allergy-{{ allergy[0] }}">
+                    {{ allergy[1] }}
+                </label>
+            </div>
+
+        {% endfor %}
+
+        <button type="submit">Save Allergies</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

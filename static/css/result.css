@@ -179,3 +179,66 @@
         border-radius:24px;
     }
 }
+
+
+/* =========================
+   RESULT PAGE POLISH
+========================= */
+
+.result-wrap {
+    width: 100%;
+    min-height: 100vh;
+    padding: 110px 20px 0;
+    background: #fff9f8;
+}
+
+
+/* Make the result type feel more prominent */
+
+.result-type-card {
+    border: 1px solid #f0dce3;
+}
+
+
+/* Better score cards */
+
+.score-card {
+    border: 1px solid #f0dce3;
+}
+
+
+/* Tips section */
+
+.tips-section {
+    box-sizing: border-box;
+}
+
+
+/* Action buttons */
+
+.result-actions a {
+    text-decoration: none;
+}
+
+
+/* Mobile spacing */
+
+@media (max-width: 600px) {
+
+    .result-wrap {
+        padding: 95px 15px 0;
+    }
+
+    .result-type-card h2 {
+        font-size: 30px;
+    }
+
+    .score-section h3,
+    .tips-section h3 {
+        font-size: 24px;
+    }
+
+    .result-actions {
+        padding-bottom: 60px;
+    }
+}

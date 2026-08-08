@@ -1,55 +1,102 @@
+/* =========================
+   PRIMARY BUTTON
+========================= */
+
 .btn-primary {
     display: inline-block;
-    padding: 15px 34px;
-    background: #D97A9A;
-    color: #fff;
+
+    padding: 14px 34px;
+
+    background: #d97a9a;
+    color: #ffffff;
+
+    border: 2px solid #d97a9a;
     border-radius: 30px;
+
     font-size: 16px;
     font-weight: 600;
-    transition: 0.3s;
-    box-shadow: 0 8px 20px rgba(217, 122, 154, 0.25);
+
+    text-decoration: none;
+
+    box-shadow: 0 8px 20px rgba(217, 122, 154, 0.20);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
+
 .btn-primary:hover {
-    background: #C6688A;
+    background: #c6688a;
+    border-color: #c6688a;
+
     transform: translateY(-3px);
+
+    box-shadow: 0 12px 24px rgba(217, 122, 154, 0.25);
 }
+
+
+/* =========================
+   SECONDARY BUTTON
+========================= */
 
 .btn-secondary {
     display: inline-block;
-    padding: 15px 34px;
+
+    padding: 14px 34px;
+
     background: transparent;
-    color: #D97A9A;
-    border: 2px solid #D97A9A;
+    color: #d97a9a;
+
+    border: 2px solid #d97a9a;
     border-radius: 30px;
+
     font-size: 16px;
     font-weight: 600;
-    transition: 0.3s;
+
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
+
 
 .btn-secondary:hover {
-    background: #D97A9A;
-    color: #fff;
+    background: #d97a9a;
+    color: #ffffff;
+
     transform: translateY(-3px);
+
+    box-shadow: 0 10px 20px rgba(217, 122, 154, 0.18);
 }
 
-.skin-card button {
-    padding: 12px 30px;
-    border: none;
-    background: #ff4f81;
-    color: white;
-    border-radius: 8px;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.3s;
-}
 
-.skin-card button:hover {
-    background: #e63e70;
-}
+/* =========================
+   BACK LINK
+========================= */
 
 .back-link {
+    display: inline-block;
+
     color: #d97a9a;
+
     text-decoration: none;
-    font-weight: bold;
+
+    font-weight: 600;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+.back-link:hover {
+    color: #c6688a;
+
+    transform: translateX(-3px);
 }

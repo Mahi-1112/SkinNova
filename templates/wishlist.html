@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="wishlist-page">
+
+    <h1>My Wishlist ❤️</h1>
+
+    {% if wishlist_items %}
+
+        <div class="wishlist-grid">
+
+            {% for product in wishlist_items %}
+
+                <div class="wishlist-card">
+
+                    <h2>{{ product[1] }}</h2>
+
+                    <p><strong>Brand:</strong> {{ product[2] }}</p>
+
+                    <p><strong>Price:</strong> ₹{{ product[3] }}</p>
+
+                    <p><strong>Skin Type:</strong> {{ product[4] }}</p>
+
+                    <p>{{ product[5] }}</p>
+
+                    <a href="{{ url_for('wishlist', product_id=product[0]) }}">
+                        Remove ❤️
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>Your wishlist is empty.</p>
+
+        <a href="{{ url_for('products') }}">
+            Browse Products
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

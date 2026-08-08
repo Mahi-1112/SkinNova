@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
 import os
@@ -22,7 +22,13 @@ cursor = conn.cursor()
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    cursor.execute("SELECT * FROM products LIMIT 4")
+    featured_products = cursor.fetchall()
+
+    return render_template(
+        "index.html",
+        featured_products=featured_products
+    )
 
 @app.route("/normal")
 def normal():
@@ -118,14 +124,6 @@ def login():
 
     return f"Login successful! Welcome, {user[1]}"
 
-@app.route("/profile-test")
-def profile_test():
-
-    if "user_id" not in session:
-        return "You are not logged in."
-
-    return f"Logged in as {session['username']} (User ID: {session['user_id']})"
-
 @app.route("/logout")
 def logout():
 
@@ -133,6 +131,197 @@ def logout():
 
     return "You have been logged out."
 
+@app.route("/profile")
+def profile():
+
+    if "user_id" not in session:
+        return "Please log in to view your profile."
+
+    user_id = session["user_id"]
+
+    cursor.execute(
+        "SELECT * FROM users WHERE id = %s",
+        (user_id,)
+    )
+
+    user = cursor.fetchone()
+    
+        # get allergies
+    cursor.execute(
+        """
+        SELECT allergies.id, allergies.name
+        FROM allergies
+        JOIN user_allergies
+            ON allergies.id = user_allergies.allergy_id
+        WHERE user_allergies.user_id = %s
+        """,
+        (user_id,)
+    )
+
+    allergies = cursor.fetchall()
+
+    # Get this user's assessment history
+    cursor.execute(
+        """
+        SELECT
+            id,
+            skin_type,
+            dry_score,
+            oily_score,
+            normal_score,
+            combination_score,
+            created_at
+        FROM skin_assessments
+        WHERE user_id = %s
+        ORDER BY created_at DESC
+        """,
+        (user_id,)
+    )
+
+    assessments = cursor.fetchall()
+
+    return render_template(       
+        "profile.html",
+        user=user,
+        allergies=allergies,
+        assessments=assessments
+    )
+
+@app.route("/edit-profile", methods=["GET", "POST"])
+def edit_profile():
+
+    if "user_id" not in session:
+        return "Please log in to edit your profile."
+
+    user_id = session["user_id"]
+
+    cursor.execute(
+        "SELECT * FROM users WHERE id = %s",
+        (user_id,)
+    )
+
+    user = cursor.fetchone()
+
+    if user is None:
+        session.clear()
+        return "User not found."
+
+    if request.method == "GET":
+        return render_template("edit_profile.html", user=user)
+
+    username = request.form.get("username")
+    email = request.form.get("email")
+
+    if not username or not email:
+        return "Username and email are required."
+
+    # Check whether another user already has this username
+    cursor.execute(
+        """
+        SELECT id FROM users
+        WHERE username = %s AND id != %s
+        """,
+        (username, user_id)
+    )
+
+    existing_username = cursor.fetchone()
+
+    if existing_username:
+        return "Username is already taken. Please choose another username."
+
+    # Check whether another user already has this email
+    cursor.execute(
+        """
+        SELECT id FROM users
+        WHERE email = %s AND id != %s
+        """,
+        (email, user_id)
+    )
+
+    existing_email = cursor.fetchone()
+
+    if existing_email:
+        return "Email is already registered. Please use another email."
+
+    # Update the user's profile
+    cursor.execute(
+        """
+        UPDATE users
+        SET username = %s, email = %s
+        WHERE id = %s
+        """,
+        (username, email, user_id)
+    )
+
+    conn.commit()
+
+    session["username"] = username
+
+    return "Profile updated successfully."
+
+@app.route("/edit-allergies", methods=["GET", "POST"])
+def edit_allergies():
+
+    if "user_id" not in session:
+        return "Please log in to manage your allergies."
+
+    user_id = session["user_id"]
+
+    # Get all available allergies
+    cursor.execute(
+        "SELECT id, name FROM allergies ORDER BY name"
+    )
+
+    all_allergies = cursor.fetchall()
+
+    # Get allergies already selected by this user
+    cursor.execute(
+        """
+        SELECT allergy_id
+        FROM user_allergies
+        WHERE user_id = %s
+        """,
+        (user_id,)
+    )
+
+    selected_rows = cursor.fetchall()
+
+    selected_allergies = [row[0] for row in selected_rows]
+
+    if request.method == "GET":
+        return render_template(
+            "edit_allergies.html",
+            all_allergies=all_allergies,
+            selected_allergies=selected_allergies
+        )
+
+    selected_ids = request.form.getlist("allergies")
+
+    # Remove previous selections
+    cursor.execute(
+        """
+        DELETE FROM user_allergies
+        WHERE user_id = %s
+        """,
+        (user_id,)
+    )
+
+    # Save new selections
+    for allergy_id in selected_ids:
+
+        cursor.execute(
+            """
+            INSERT INTO user_allergies (user_id, allergy_id)
+            VALUES (%s, %s)
+            """,
+            (user_id, allergy_id)
+        )
+
+    conn.commit()
+
+    return "Allergies updated successfully."
+
+@app.route("/result", methods=["POST"])
 def result():
     
     q1 = request.form.get("q1")
@@ -274,6 +463,36 @@ def result():
             "Always apply sunscreen before going outdoors."
         ]
 
+   # Save the assessment result for the logged-in user
+    if "user_id" in session:
+        user_id = session["user_id"]
+
+        cursor.execute(
+        """
+        INSERT INTO skin_assessments
+        (
+            user_id,
+            skin_type,
+            dry_score,
+            oily_score,
+            normal_score,
+            combination_score
+        )
+        VALUES (%s, %s, %s, %s, %s, %s)
+        """,
+        (
+            user_id,
+            skin_type,
+            dry_score,
+            oily_score,
+            normal_score,
+            combination_score
+        )
+    )
+
+    conn.commit()
+
+
     return render_template(
         "result.html",
         skin_type=skin_type,
@@ -284,12 +503,91 @@ def result():
         oily_score=oily_score,
         combination_score=combination_score
     )
+    
+    
 @app.route("/products")
 def products():
     cursor.execute("SELECT * FROM products")
     products = cursor.fetchall()
 
     return render_template("products.html", products=products)
+
+@app.route("/wishlist/<int:product_id>")
+def wishlist(product_id):
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    # Check whether product is already in wishlist
+    cursor.execute(
+        """
+        SELECT id
+        FROM wishlist
+        WHERE user_id = %s AND product_id = %s
+        """,
+        (user_id, product_id)
+    )
+
+    existing = cursor.fetchone()
+
+    if existing:
+        # Remove from wishlist
+        cursor.execute(
+            """
+            DELETE FROM wishlist
+            WHERE user_id = %s AND product_id = %s
+            """,
+            (user_id, product_id)
+        )
+    else:
+        # Add to wishlist
+        cursor.execute(
+            """
+            INSERT INTO wishlist (user_id, product_id)
+            VALUES (%s, %s)
+            """,
+            (user_id, product_id)
+        )
+
+    conn.commit()
+
+    return redirect(request.referrer or url_for("products"))
+
+@app.route("/wishlist")
+def view_wishlist():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    cursor.execute(
+        """
+        SELECT
+            products.id,
+            products.name,
+            products.brand,
+            products.price,
+            products.skin_type,
+            products.description
+        FROM wishlist
+        JOIN products
+            ON wishlist.product_id = products.id
+        WHERE wishlist.user_id = %s
+        ORDER BY wishlist.created_at DESC
+        """,
+        (user_id,)
+    )
+
+    wishlist_items = cursor.fetchall()
+
+    return render_template(
+        "wishlist.html",
+        wishlist_items=wishlist_items
+    )
 
 @app.route("/about")
 def about():

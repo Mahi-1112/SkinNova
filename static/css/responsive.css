@@ -1,12 +1,51 @@
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        padding: 18px 35px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .skin-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+
+/* =========================
+   SMALL TABLET / LARGE PHONE
+========================= */
+
 @media (max-width: 900px) {
+
+    .hero {
+        padding-top: 120px;
+    }
+
     .hero-inner {
         flex-direction: column-reverse;
         text-align: center;
+
         gap: 40px;
     }
 
     .hero-text {
         max-width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
     }
 
     .hero-text p {
@@ -17,30 +56,190 @@
     .hero-buttons {
         justify-content: center;
     }
-}
-@media (max-width: 1024px) {
-    .skin-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .hero-visual {
+        max-width: 380px;
     }
 }
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 600px) {
-    .skin-container {
-        grid-template-columns: 1fr;
-    }
+
+    /* Navbar */
 
     .navbar {
+        padding: 15px 20px;
+
         flex-direction: column;
+
         gap: 12px;
+    }
+
+    .brand {
+        font-size: 1.4rem;
     }
 
     .nav-links {
         flex-wrap: wrap;
         justify-content: center;
+
+        gap: 12px 18px;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        padding: 145px 6% 70px;
+    }
+
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .hero-text p {
+        font-size: 16px;
+        margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+    }
+
+    .hero-visual {
+        max-width: 300px;
+    }
+
+
+    /* Skin Types */
+
+    .skin-types {
+        padding: 70px 6%;
+    }
+
+    .skin-types h2 {
+        font-size: 32px;
+    }
+
+    .section-text {
+        font-size: 16px;
+        margin-bottom: 35px;
+    }
+
+    .skin-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .skin-card {
+        min-height: 280px;
+        padding: 35px 25px;
+    }
+
+
+    /* Footer */
+
+    .footer {
+        padding: 55px 7% 25px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-section {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-section p {
+        max-width: 500px;
+    }
+
+    .footer-bottom {
+        margin-top: 35px;
     }
 }
+
+
+/* =========================
+   VERY SMALL PHONES
+========================= */
+
+@media (max-width: 400px) {
+
+    .hero-text h1 {
+        font-size: 30px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+    }
+
+    .nav-links {
+        gap: 10px 14px;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+
+    .hero-visual {
+        max-width: 260px;
+    }
+}
+
+
+/* =========================
+   ABOUT / MISSION SECTIONS
+========================= */
+
 @media (max-width: 700px) {
+
     .mission-vision {
         grid-template-columns: 1fr;
     }
+}
+
+@media (max-width: 1024px) {
+
+    .featured-products-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .featured-products {
+        padding: 65px 6%;
+    }
+
+    .featured-products h2 {
+        font-size: 32px;
+    }
+
+    .featured-products-container {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
 }

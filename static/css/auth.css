@@ -1,0 +1,134 @@
+/* =========================
+   LOGIN & REGISTER
+========================= */
+
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+    margin: 120px auto 80px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #f0dce3;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.auth-container h1 {
+    text-align: center;
+    color: #2c2c2c;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.auth-container > p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+
+/* Form */
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #444;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e5d5da;
+    border-radius: 10px;
+    background: #fff9f8;
+    color: #333;
+    font-size: 15px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.form-group input:focus {
+    border-color: #d97a9a;
+    box-shadow: 0 0 0 3px rgba(217, 122, 154, 0.12);
+    background: #ffffff;
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+}
+
+
+/* Login / Register button */
+
+.auth-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 28px;
+    background: #d97a9a;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.auth-container button:hover {
+    background: #c6688a;
+    transform: translateY(-2px);
+}
+
+
+/* Bottom link */
+
+.auth-container > p:last-child {
+    margin-top: 25px;
+    margin-bottom: 0;
+    color: #777;
+    text-align: center;
+}
+
+.auth-container a {
+    color: #d97a9a;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-container a:hover {
+    text-decoration: underline;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .auth-container {
+        width: calc(100% - 30px);
+        margin: 100px auto 50px;
+        padding: 30px 22px;
+    }
+
+    .auth-container h1 {
+        font-size: 28px;
+    }
+}
+
+/* Register page inner card */
+
+.auth-container .auth-card {
+    width: 100%;
+}
