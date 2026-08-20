@@ -11,9 +11,10 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 #database connection
 conn = psycopg2.connect(
-    host="localhost",
-    database="skinnova_db",
-    user="postgres",
+    host=os.getenv("DB_HOST"),
+    port=os.getenv("DB_PORT"),
+    database=os.getenv("DB_NAME"),
+    user=os.getenv("DB_USER"),
     password=os.getenv("DB_PASSWORD")
 )
 
@@ -512,6 +513,34 @@ def products():
 
     return render_template("products.html", products=products)
 
+@app.route("/product/<int:product_id>")
+def product_detail(product_id):
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            name,
+            brand,
+            price,
+            skin_type,
+            description
+        FROM products
+        WHERE id = %s
+        """,
+        (product_id,)
+    )
+
+    product = cursor.fetchone()
+
+    if product is None:
+        return "Product not found.", 404
+
+    return render_template(
+        "product_details.html",
+        product=product
+    )
+
 @app.route("/wishlist/<int:product_id>")
 def wishlist(product_id):
 
@@ -608,5 +637,383 @@ def testdb():
     products = cursor.fetchall()
     return str(products)
 
+# =========================
+# CART
+# =========================
+
+@app.route("/cart")
+def cart():
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    # Get cart items with product information
+    cursor.execute(
+        """
+        SELECT
+            cart.id,
+            products.name,
+            products.brand,
+            products.price,
+            cart.quantity,
+            products.id
+        FROM cart
+        JOIN products
+            ON cart.product_id = products.id
+        WHERE cart.user_id = %s
+        ORDER BY cart.id DESC
+        """,
+        (user_id,)
+    )
+
+    cart_items = cursor.fetchall()
+
+    # Calculate total
+    total = sum(
+        float(item[3]) * item[4]
+        for item in cart_items
+    )
+
+    return render_template(
+        "cart.html",
+        cart_items=cart_items,
+        total=total
+    )
+
+
+@app.route("/add-to-cart/<int:product_id>", methods=["POST"])
+def add_to_cart(product_id):
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    # Check whether product already exists in cart
+    cursor.execute(
+        """
+        SELECT id, quantity
+        FROM cart
+        WHERE user_id = %s AND product_id = %s
+        """,
+        (user_id, product_id)
+    )
+
+    existing_item = cursor.fetchone()
+
+    if existing_item:
+
+        # Increase quantity
+        cursor.execute(
+            """
+            UPDATE cart
+            SET quantity = quantity + 1
+            WHERE id = %s
+            """,
+            (existing_item[0],)
+        )
+
+    else:
+
+        # Add new product
+        cursor.execute(
+            """
+            INSERT INTO cart
+            (user_id, product_id, quantity)
+            VALUES (%s, %s, %s)
+            """,
+            (user_id, product_id, 1)
+        )
+
+    conn.commit()
+
+    return redirect(url_for("cart"))
+
+
+@app.route("/update-cart/<int:cart_id>", methods=["POST"])
+def update_cart(cart_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    quantity = request.form.get("quantity")
+
+    try:
+        quantity = int(quantity)
+    except (TypeError, ValueError):
+        return "Invalid quantity."
+
+    if quantity < 1:
+        quantity = 1
+
+    cursor.execute(
+        """
+        UPDATE cart
+        SET quantity = %s
+        WHERE id = %s AND user_id = %s
+        """,
+        (quantity, cart_id, user_id)
+    )
+
+    conn.commit()
+
+    return redirect(url_for("cart"))
+
+
+@app.route("/remove-from-cart/<int:cart_id>", methods=["POST"])
+def remove_from_cart(cart_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    cursor.execute(
+        """
+        DELETE FROM cart
+        WHERE id = %s AND user_id = %s
+        """,
+        (cart_id, user_id)
+    )
+
+    conn.commit()
+
+    return redirect(url_for("cart"))
+
+@app.route("/checkout")
+def checkout():
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    # Get user's cart items
+    cursor.execute(
+        """
+        SELECT
+            cart.id,
+            products.name,
+            products.brand,
+            products.price,
+            cart.quantity
+        FROM cart
+        JOIN products
+            ON cart.product_id = products.id
+        WHERE cart.user_id = %s
+        ORDER BY cart.id DESC
+        """,
+        (user_id,)
+    )
+
+    cart_items = cursor.fetchall()
+
+    # Prevent checkout with an empty cart
+    if not cart_items:
+        return redirect(url_for("cart"))
+
+    # Calculate total
+    total = sum(
+        float(item[3]) * item[4]
+        for item in cart_items
+    )
+
+    return render_template(
+        "checkout.html",
+        cart_items=cart_items,
+        total=total
+    )
+@app.route("/place-order", methods=["POST"])
+def place_order():
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    try:
+
+        # Get user's cart with product information
+        cursor.execute(
+            """
+            SELECT
+                cart.product_id,
+                products.price,
+                cart.quantity
+            FROM cart
+            JOIN products
+                ON cart.product_id = products.id
+            WHERE cart.user_id = %s
+            """,
+            (user_id,)
+        )
+
+        cart_items = cursor.fetchall()
+
+        # Cart must not be empty
+        if not cart_items:
+            return redirect(url_for("cart"))
+
+        # Calculate total
+        total = sum(
+            float(item[1]) * item[2]
+            for item in cart_items
+        )
+
+        # Create order
+        cursor.execute(
+            """
+            INSERT INTO orders
+                (user_id, total_amount, status)
+            VALUES
+                (%s, %s, %s)
+            RETURNING id
+            """,
+            (user_id, total, "Pending")
+        )
+
+        order_id = cursor.fetchone()[0]
+
+        # Save every cart product into order_items
+        for item in cart_items:
+
+            product_id = item[0]
+            price = item[1]
+            quantity = item[2]
+
+            cursor.execute(
+                """
+                INSERT INTO order_items
+                    (order_id, product_id, quantity, price)
+                VALUES
+                    (%s, %s, %s, %s)
+                """,
+                (
+                    order_id,
+                    product_id,
+                    quantity,
+                    price
+                )
+            )
+
+        # Clear user's cart
+        cursor.execute(
+            """
+            DELETE FROM cart
+            WHERE user_id = %s
+            """,
+            (user_id,)
+        )
+
+        conn.commit()
+
+        # Show confirmation page
+        return render_template(
+            "order_confirmation.html",
+            order_id=order_id,
+            total=total
+        )
+
+    except Exception as e:
+
+        conn.rollback()
+
+        print("ORDER ERROR:", e)
+
+        return "Something went wrong while placing your order.", 500
+# =========================
+# ORDER HISTORY
+# =========================
+
+@app.route("/orders")
+def orders():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            total_amount,
+            status,
+            created_at
+        FROM orders
+        WHERE user_id = %s
+        ORDER BY created_at DESC
+        """,
+        (user_id,)
+    )
+
+    orders = cursor.fetchall()
+
+    return render_template(
+        "orders.html",
+        orders=orders
+    ) 
+
+@app.route("/order/<int:order_id>")
+def order_detail(order_id):
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user_id = session["user_id"]
+
+    # Get order information
+    cursor.execute(
+        """
+        SELECT
+            id,
+            total_amount,
+            status,
+            created_at
+        FROM orders
+        WHERE id = %s AND user_id = %s
+        """,
+        (order_id, user_id)
+    )
+
+    order = cursor.fetchone()
+
+    # Order not found
+    if order is None:
+        return "Order not found.", 404
+
+    # Get products/items belonging to this order
+    cursor.execute(
+        """
+        SELECT
+            products.name,
+            products.brand,
+            order_items.quantity,
+            order_items.price
+        FROM order_items
+        JOIN products
+            ON order_items.product_id = products.id
+        WHERE order_items.order_id = %s
+        ORDER BY order_items.id
+        """,
+        (order_id,)
+    )
+
+    order_items = cursor.fetchall()
+
+    return render_template(
+        "order_detail.html",
+        order=order,
+        order_items=order_items
+    )
 if __name__ == "__main__":
     app.run(debug=True)

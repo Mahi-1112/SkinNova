@@ -1,0 +1,283 @@
+/* ================================
+   SkinNova - My Orders Page
+   ================================ */
+
+.orders-page {
+    min-height: 80vh;
+    padding: 50px 0;
+    background: #fff9fb;
+}
+
+/* Page Header */
+.orders-header {
+    margin-bottom: 35px;
+}
+
+.orders-header h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.orders-header h1 i {
+    color: #c85c7c;
+    margin-right: 10px;
+}
+
+.orders-header p {
+    color: #777;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Orders Container */
+.orders-list {
+    width: 100%;
+}
+
+/* Order Card */
+.order-card {
+    background: #ffffff;
+    border: 1px solid #f0dce3;
+    border-radius: 16px;
+    padding: 25px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(180, 90, 120, 0.08);
+    transition: all 0.25s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(180, 90, 120, 0.14);
+}
+
+/* Order Information */
+.order-info {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+/* Individual Information */
+.order-info-item {
+    min-width: 0;
+}
+
+.order-info-item .label {
+    display: block;
+    font-size: 0.78rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.order-info-item .value {
+    color: #222;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Order ID */
+.order-id {
+    color: #b94f72 !important;
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+}
+
+/* Total */
+.order-total {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: #222 !important;
+}
+
+/* Status */
+.order-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-delivered {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-cancelled {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.status-default {
+    background: #e9ecef;
+    color: #495057;
+}
+
+/* Divider */
+.order-divider {
+    border: 0;
+    border-top: 1px solid #f1e4e8;
+    margin: 22px 0 18px;
+}
+
+/* Bottom Section */
+.order-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* View Details Button */
+.view-order-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 17px;
+
+    border: 1px solid #c85c7c;
+    border-radius: 8px;
+
+    color: #b94f72;
+    background: #fff;
+
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+}
+
+.view-order-btn:hover {
+    background: #c85c7c;
+    color: white;
+    border-color: #c85c7c;
+}
+
+.view-order-btn i {
+    font-size: 1rem;
+}
+
+/* No Orders */
+.no-orders {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #f0dce3;
+    border-radius: 16px;
+    padding: 70px 20px;
+    box-shadow: 0 5px 18px rgba(180, 90, 120, 0.06);
+}
+
+.no-orders-icon {
+    font-size: 4.5rem;
+    color: #d9b3c0;
+    margin-bottom: 20px;
+}
+
+.no-orders h3 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.no-orders p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Shopping Button */
+.shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background: #c85c7c;
+    color: white;
+
+    padding: 10px 20px;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+}
+
+.shop-btn:hover {
+    background: #b94f72;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* ================================
+   Tablet
+   ================================ */
+
+@media (max-width: 768px) {
+
+    .orders-page {
+        padding: 35px 15px;
+    }
+
+    .orders-header h1 {
+        font-size: 1.9rem;
+    }
+
+    .order-card {
+        padding: 20px;
+    }
+
+    .order-info {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+}
+
+/* ================================
+   Mobile
+   ================================ */
+
+@media (max-width: 576px) {
+
+    .orders-page {
+        padding: 30px 12px;
+    }
+
+    .orders-header h1 {
+        font-size: 1.7rem;
+    }
+
+    .order-info {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .order-footer {
+        justify-content: stretch;
+    }
+
+    .view-order-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .no-orders {
+        padding: 50px 15px;
+    }
+}

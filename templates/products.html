@@ -8,190 +8,244 @@
 {% endblock %}
 
 {% block content %}
+
 <div class="skin-detail products-wrap">
 
-  <section class="detail-hero">
-    <div class="products-hero-icon">
-      <i class="bi bi-bag-heart"></i>
-    </div>
-    <h1>Shop Skincare Products</h1>
-    <p>Curated picks for every skin type, backed by real ingredients that work.</p>
-  </section>
+    <!-- HERO SECTION -->
+    <section class="detail-hero">
+        <div class="products-hero-icon">
+            <i class="bi bi-bag-heart"></i>
+        </div>
 
-  <div class="container">
+        <h1>Shop Skincare Products</h1>
 
-    <div class="products-search">
-      <div class="input-group">
-        <input type="text" class="form-control" placeholder="Search products...">
-        <button class="btn btn-search" type="button">
-          <i class="bi bi-search"></i>
-        </button>
-      </div>
-    </div>
+        <p>
+            Curated picks for every skin type, backed by real ingredients that work.
+        </p>
+    </section>
 
-    <div class="category-row">
-      <button type="button" class="category-btn active">Cleanser</button>
-      <button type="button" class="category-btn">Serum</button>
-      <button type="button" class="category-btn">Moisturizer</button>
-      <button type="button" class="category-btn">Sunscreen</button>
-    </div>
 
-    <div class="row g-4">
+    <div class="container">
 
-      {% for product in products %}
-<div class="col-12 col-sm-6 col-lg-3">
-    <div class="product-card">
-        <div class="product-body">
+        <!-- SEARCH -->
+        <div class="products-search">
+            <div class="input-group">
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Search products..."
+                    id="productSearch"
+                >
 
-            <div class="product-brand">
-                {{ product[2] }}
+                <button class="btn btn-search" type="button">
+                    <i class="bi bi-search"></i>
+                </button>
             </div>
+        </div>
 
-            <div class="product-name">
-                {{ product[1] }}
-            </div>
 
-            <span class="product-badge">
-                {{ product[4] }}
-            </span>
+        <!-- CATEGORY BUTTONS -->
+        <div class="category-row">
 
-            <div class="product-price">
-                ${{ product[3] }}
-            </div>
+            <button type="button" class="category-btn active">
+                All
+            </button>
 
-            <p>
-                {{ product[5] }}
-            </p>
+            <button type="button" class="category-btn">
+                Cleanser
+            </button>
 
-            <a href="/product" class="product-btn">View Details</a>
+            <button type="button" class="category-btn">
+                Serum
+            </button>
+
+            <button type="button" class="category-btn">
+                Moisturizer
+            </button>
+
+            <button type="button" class="category-btn">
+                Sunscreen
+            </button>
 
         </div>
+
+
+        <!-- PRODUCTS -->
+        <div class="row g-4" id="productsContainer">
+
+            {% for product in products %}
+
+            <div class="col-12 col-sm-6 col-lg-3 product-item">
+
+                <div class="product-card">
+
+                    <!-- PRODUCT ICON -->
+                    <div class="product-thumb">
+
+                        {% if product[4] == "Oily Skin" %}
+                            <i class="bi bi-droplet-half"></i>
+
+                        {% elif product[4] == "Dry Skin" %}
+                            <i class="bi bi-moisture"></i>
+
+                        {% elif product[4] == "Combination" %}
+                            <i class="bi bi-flower1"></i>
+
+                        {% elif product[4] == "Normal Skin" %}
+                            <i class="bi bi-stars"></i>
+
+                        {% else %}
+                            <i class="bi bi-bag-heart"></i>
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PRODUCT BODY -->
+                    <div class="product-body">
+
+                        <!-- BRAND -->
+                        <div class="product-brand">
+                            {{ product[2] }}
+                        </div>
+
+
+                        <!-- PRODUCT NAME -->
+                        <div class="product-name">
+                            {{ product[1] }}
+                        </div>
+
+
+                        <!-- SKIN TYPE -->
+                        <span class="product-badge">
+                            {{ product[4] }}
+                        </span>
+
+
+                        <!-- DESCRIPTION -->
+                        <p>
+                            {{ product[5] }}
+                        </p>
+
+
+                        <!-- PRICE -->
+                        <div class="product-price">
+                            ${{ product[3] }}
+                        </div>
+
+
+                        <!-- VIEW DETAILS -->
+                        <a
+                            href="{{ url_for('product_detail', product_id=product[0]) }}"
+                            class="btn btn-outline-primary"
+                        >
+                            <i class="bi bi-eye"></i>
+                            View Details
+                        </a>
+
+
+                        <!-- ADD TO CART -->
+                        <form
+                            action="{{ url_for('add_to_cart', product_id=product[0]) }}"
+                            method="POST"
+                            class="mt-2"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100"
+                            >
+                                <i class="bi bi-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </form>
+
+
+                        <!-- WISHLIST -->
+                        <a
+                            href="{{ url_for('wishlist', product_id=product[0]) }}"
+                            class="btn btn-outline-danger w-100 mt-2"
+                        >
+                            <i class="bi bi-heart"></i>
+                            Wishlist
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <!-- NO PRODUCTS -->
+            <div class="col-12">
+
+                <div class="text-center py-5">
+
+                    <i
+                        class="bi bi-bag-x"
+                        style="font-size: 60px;"
+                    ></i>
+
+                    <h3 class="mt-3">
+                        No products available
+                    </h3>
+
+                    <p>
+                        Products will appear here once they are added to the database.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
     </div>
+
 </div>
-{% endfor %}
 
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-thumb"><i class="bi bi-moisture"></i></div>
-          <div class="product-body">
-            <div class="product-brand">Hydraine</div>
-            <div class="product-name">Hyaluronic Acid Serum</div>
-            <span class="product-badge">Dry Skin</span>
-            <div class="product-rating">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
-              <span>4.0</span>
-            </div>
-            <div class="product-price">$26.50</div>
-            <a href="/product" class="product-btn">View Details</a>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-thumb"><i class="bi bi-sun"></i></div>
-          <div class="product-body">
-            <div class="product-brand">SunVeil</div>
-            <div class="product-name">SPF 50 Matte Sunscreen</div>
-            <span class="product-badge">Oily Skin</span>
-            <div class="product-rating">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              <span>5.0</span>
-            </div>
-            <div class="product-price">$22.00</div>
-            <a href="/product" class="product-btn">View Details</a>
-          </div>
-        </div>
-      </div>
+<!-- SEARCH SCRIPT -->
+<script>
 
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-thumb"><i class="bi bi-flower1"></i></div>
-          <div class="product-body">
-            <div class="product-brand">Balanzé</div>
-            <div class="product-name">Niacinamide Balancing Gel</div>
-            <span class="product-badge">Combination</span>
-            <div class="product-rating">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i>
-              <span>3.5</span>
-            </div>
-            <div class="product-price">$24.75</div>
-            <a href="/product" class="product-btn">View Details</a>
-          </div>
-        </div>
-      </div>
+document.addEventListener("DOMContentLoaded", function () {
 
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-thumb"><i class="bi bi-droplet-half"></i></div>
-          <div class="product-body">
-            <div class="product-brand">PureLeaf</div>
-            <div class="product-name">Aloe Vera Gel Moisturizer</div>
-            <span class="product-badge">Normal Skin</span>
-            <div class="product-rating">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
-              <span>4.2</span>
-            </div>
-            <div class="product-price">$16.25</div>
-            <a href="/product" class="product-btn">View Details</a>
-          </div>
-        </div>
-      </div>
+    const searchInput = document.getElementById("productSearch");
 
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-thumb"><i class="bi bi-egg"></i></div>
-          <div class="product-body">
-            <div class="product-brand">Ceravive</div>
-            <div class="product-name">Ceramide Barrier Cream</div>
-            <span class="product-badge">Dry Skin</span>
-            <div class="product-rating">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              <span>4.8</span>
-            </div>
-            <div class="product-price">$29.99</div>
-            <a href="/product" class="product-btn">View Details</a>
-          </div>
-        </div>
-      </div>
+    const productItems = document.querySelectorAll(".product-item");
 
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-thumb"><i class="bi bi-brightness-high"></i></div>
-          <div class="product-body">
-            <div class="product-brand">ClearSkin Co.</div>
-            <div class="product-name">Salicylic Acid Cleanser</div>
-            <span class="product-badge">Oily Skin</span>
-            <div class="product-rating">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i>
-              <span>3.2</span>
-            </div>
-            <div class="product-price">$14.50</div>
-            <a href="/product" class="product-btn">View Details</a>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-thumb"><i class="bi bi-stars"></i></div>
-          <div class="product-body">
-            <div class="product-brand">GlowLab</div>
-            <div class="product-name">Vitamin C Brightening Serum</div>
-            <span class="product-badge">Combination</span>
-            <div class="product-rating">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
-              <span>4.6</span>
-            </div>
-            <div class="product-price">$32.00</div>
-            <a href="/product" class="product-btn">View Details</a>
-          </div>
-        </div>
-      </div>
+    searchInput.addEventListener("input", function () {
 
-    </div>
+        const searchText = this.value.toLowerCase().trim();
 
-  </div>
 
-</div>
+        productItems.forEach(function (item) {
+
+            const productText = item.innerText.toLowerCase();
+
+
+            if (productText.includes(searchText)) {
+
+                item.style.display = "";
+
+            } else {
+
+                item.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
 {% endblock %}
