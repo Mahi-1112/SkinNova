@@ -1,3 +1,5 @@
+import email
+
 from flask import Flask, render_template, request, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
@@ -57,13 +59,88 @@ def register():
     if request.method == "GET":
         return render_template("register.html")
 
-    username = request.form.get("username")
-    email = request.form.get("email")
-    password = request.form.get("password")
+    username = request.form.get("username", "").strip()
+    email = request.form.get("email", "").strip().lower()
+    password = request.form.get("password", "")
+    confirm_password = request.form.get("confirm_password", "")
 
-    # Basic validation
-    if not username or not email or not password:
-        return "All fields are required."
+    # Check required fields
+    if not username or not email or not password or not confirm_password:
+        return render_template(
+            "register.html",
+            error="All fields are required.",
+            username=username,
+            email=email
+        )
+
+    # Username validation
+    if len(username) < 3:
+        return render_template(
+            "register.html",
+            error="Username must be at least 3 characters long.",
+            username=username,
+            email=email
+        )
+
+    # Email validation
+    if "@" not in email or "." not in email.split("@")[-1]:
+        return render_template(
+            "register.html",
+            error="Please enter a valid email address.",
+            username=username,
+            email=email
+        )
+
+    # Password validation
+    if len(password) < 8:
+        return render_template(
+        "register.html",
+        error="Password must be at least 8 characters long.",
+        username=username,
+        email=email
+        )
+
+    if not any(char.isupper() for char in password):
+        return render_template(
+        "register.html",
+        error="Password must contain at least one uppercase letter.",
+        username=username,
+        email=email
+        )
+
+    if not any(char.islower() for char in password):
+        return render_template(
+        "register.html",
+        error="Password must contain at least one lowercase letter.",
+        username=username,
+        email=email
+     )
+
+    if not any(char.isdigit() for char in password):
+        return render_template(
+            "register.html",
+            error="Password must contain at least one number.",
+            username=username,
+            email=email
+        )
+    
+
+    if not any(not char.isalnum() for char in password):
+        return render_template(
+            "register.html",
+            error="Password must contain at least one special character.",
+            username=username,
+            email=email
+        )
+
+    # Confirm password
+    if password != confirm_password:
+        return render_template(
+            "register.html",
+            error="Passwords do not match.",
+            username=username,
+            email=email
+        )
 
     # Check whether email already exists
     cursor.execute(
@@ -74,7 +151,28 @@ def register():
     existing_user = cursor.fetchone()
 
     if existing_user:
-        return "An account with this email already exists."
+        return render_template(
+            "register.html",
+            error="An account with this email already exists.",
+            username=username,
+            email=email
+        )
+
+    # Check whether username already exists
+    cursor.execute(
+        "SELECT id FROM users WHERE username = %s",
+        (username,)
+    )
+
+    existing_username = cursor.fetchone()
+
+    if existing_username:
+        return render_template(
+            "register.html",
+            error="This username is already taken. Please choose another.",
+            username=username,
+            email=email
+        )
 
     # Hash the password
     hashed_password = generate_password_hash(password)
@@ -90,7 +188,7 @@ def register():
 
     conn.commit()
 
-    return "Registration successful!"
+    return redirect(url_for("login"))
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -98,33 +196,61 @@ def login():
     if request.method == "GET":
         return render_template("login.html")
 
-    email = request.form.get("email")
-    password = request.form.get("password")
+    email = request.form.get("email", "").strip().lower()
+    password = request.form.get("password", "")
 
+    # Check required fields
+    if not email or not password:
+        return render_template(
+            "login.html",
+            error="Email and password are required.",
+            email=email
+        )
+
+    # Basic email validation
+    if "@" not in email or "." not in email.split("@")[-1]:
+        return render_template(
+            "login.html",
+            error="Please enter a valid email address.",
+            email=email
+        )
+
+    # Find user
     cursor.execute(
-        """
-        SELECT id, username, email, password, role
-        FROM users
-        WHERE email = %s
-        """,
-        (email,)
-    )
+    """
+    SELECT id, username, email, password
+    FROM users
+    WHERE email = %s
+    """,
+    (email,)
+)
 
     user = cursor.fetchone()
 
+    # Invalid credentials
     if not user:
-        return "Invalid email or password."
+        return render_template(
+            "login.html",
+            error="Invalid email or password.",
+            email=email
+        )
 
     stored_password = user[3]
 
+    # Check password
     if not check_password_hash(stored_password, password):
-        return "Invalid email or password."
+        return render_template(
+            "login.html",
+            error="Invalid email or password.",
+            email=email
+        )
 
+    # Create session
     session["user_id"] = user[0]
     session["username"] = user[1]
-    session["role"] = user[4]
 
-    return f"Login successful! Welcome, {user[1]}"
+    return redirect(url_for("home"))
+
 @app.route("/logout")
 def logout():
 

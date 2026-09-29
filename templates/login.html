@@ -4,41 +4,55 @@
 
 <div class="auth-container">
 
-    <h1>Welcome Back</h1>
-    <p>Login to your SkinNova account</p>
+    <div class="auth-card">
 
-    <form method="POST" action="/login">
+        <h1>Welcome Back</h1>
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-            >
-        </div>
+        <p>Login to your SkinNova account</p>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                required
-            >
-        </div>
+        <form method="POST" action="/login">
 
-        <button type="submit">Login</button>
+            <div class="form-group">
+                <label for="email">Email</label>
 
-    </form>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    value="{{ email or '' }}"
+                    required
+                >
+            </div>
 
-    <p>
-        Don't have an account?
-        <a href="/register">Create an account</a>
-    </p>
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            {% if error %}
+                <div class="auth-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="/register">Create an account</a>
+        </p>
+
+    </div>
 
 </div>
 

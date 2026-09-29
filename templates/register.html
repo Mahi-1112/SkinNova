@@ -8,7 +8,6 @@
 
         <h1>Create Your Account</h1>
 
-        <p>Join SkinNova and personalize your skincare journey.</p>
 
         <form method="POST" action="/register">
 
@@ -20,6 +19,8 @@
                     id="username"
                     name="username"
                     placeholder="Enter your username"
+                    value="{{ username or '' }}"
+                    minlength="3"
                     required
                 >
             </div>
@@ -32,21 +33,42 @@
                     id="email"
                     name="email"
                     placeholder="Enter your email"
+                    value="{{ email or '' }}"
                     required
                 >
             </div>
 
             <div class="form-group">
-                <label for="password">Password</label>
+    <label for="password">Password</label>
 
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Create a password"
-                    required
-                >
-            </div>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Create a password"
+        minlength="8"
+        required
+    >
+</div>
+
+<div class="form-group">
+    <label for="confirm_password">Confirm Password</label>
+
+    <input
+        type="password"
+        id="confirm_password"
+        name="confirm_password"
+        placeholder="Confirm your password"
+        minlength="8"
+        required
+    >
+</div>
+
+{% if error %}
+    <div class="auth-error">
+        {{ error }}
+    </div>
+{% endif %}
 
             <button type="submit">
                 Create Account
