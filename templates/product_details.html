@@ -98,7 +98,7 @@
 
                     <!-- ADD TO CART -->
                     <form
-                        action="{{ url_for('add_to_cart', product_id=product[0]) }}"
+                        action="{{ url_for('cart.add_to_cart', product_id=product[0]) }}"
                         method="POST"
                     >
 
@@ -118,7 +118,7 @@
 
                     <!-- BACK TO PRODUCTS -->
                     <a
-                        href="{{ url_for('products') }}"
+                        href="{{ url_for('products.products') }}"
                         class="btn-secondary"
                     >
 

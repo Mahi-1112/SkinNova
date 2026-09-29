@@ -10,7 +10,7 @@
             <p>SkinNova helps you understand your unique skin type and build a routine that actually works — simple, personalized, and grounded in real skincare science.</p>
             <div class="hero-buttons">
                 <a href="/quiz" class="btn-primary">Start Skin Assessment</a>
-                <a href="{{ url_for('products') }}" class="btn-secondary">Explore Products</a>
+                <a href="{{ url_for('products.products') }}" class="btn-secondary">Explore Products</a>
             </div>
         </div>
 
@@ -192,9 +192,35 @@
 
         </div>
 
-       <a href="{{ url_for('products') }}" class="btn-secondary">
-    View Products
-</a>
+       {% for product in featured_products %}
+
+<div class="featured-product-card">
+
+    <div class="featured-product-info">
+
+        <h3>{{ product[1] }}</h3>
+
+        <p class="featured-brand">
+            {{ product[2] }}
+        </p>
+
+        <p class="featured-price">
+            ₹{{ product[3] }}
+        </p>
+
+        <p>
+            {{ product[5] }}
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('products.products') }}" class="btn-secondary">
+        View Products
+    </a>
+
+</div>
+
+{% endfor %}
 
     </div>
 
@@ -205,9 +231,7 @@
 
     <div class="view-more-container">
 
-        <a href="{{ url_for('products') }}" class="btn-primary">
-            View All Products
-        </a>
+        <a href="{{ url_for('products.products') }}" class="btn-secondary">Explore Products</a>
 
     </div>
 

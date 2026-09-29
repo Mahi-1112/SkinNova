@@ -87,7 +87,7 @@
                     <!-- UPDATE QUANTITY -->
 
                     <form
-                        action="{{ url_for('update_cart', cart_id=item[0]) }}"
+                        action="{{ url_for('cart.update_cart', cart_id=item[0]) }}"
                         method="POST"
                         class="quantity-form"
                     >
@@ -113,7 +113,7 @@
                     <!-- REMOVE -->
 
                     <form
-                        action="{{ url_for('remove_from_cart', cart_id=item[0]) }}"
+                        action="{{ url_for('cart.remove_from_cart', cart_id=item[0]) }}"
                         method="POST"
                     >
 
@@ -204,7 +204,7 @@
 
             <!-- CHECKOUT -->
 
-            <a href="{{ url_for('checkout') }}" class="btn btn-primary w-100">
+            <a href="{{ url_for('orders.checkout') }}" class="btn btn-primary w-100">
     <i class="bi bi-credit-card"></i>
     Proceed to Checkout
 </a>
@@ -213,7 +213,7 @@
             <!-- CONTINUE SHOPPING -->
 
             <a
-                href="{{ url_for('products') }}"
+                href="{{ url_for('products.products') }}"
                 class="continue-shopping"
             >
 

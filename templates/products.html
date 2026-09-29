@@ -136,8 +136,7 @@
 
                         <!-- VIEW DETAILS -->
                         <a
-                            href="{{ url_for('product_detail', product_id=product[0]) }}"
-                            class="btn btn-outline-primary"
+                            href="{{ url_for('products.product_detail', product_id=product[0]) }}"                            class="btn btn-outline-primary"
                         >
                             <i class="bi bi-eye"></i>
                             View Details
@@ -146,7 +145,7 @@
 
                         <!-- ADD TO CART -->
                         <form
-                            action="{{ url_for('add_to_cart', product_id=product[0]) }}"
+                            action="{{ url_for('cart.add_to_cart', product_id=product[0]) }}"
                             method="POST"
                             class="mt-2"
                         >
@@ -164,7 +163,7 @@
 
                         <!-- WISHLIST -->
                         <a
-                            href="{{ url_for('wishlist', product_id=product[0]) }}"
+                            href="{{ url_for('wishlist.wishlist', product_id=product[0]) }}"
                             class="btn btn-outline-danger w-100 mt-2"
                         >
                             <i class="bi bi-heart"></i>
