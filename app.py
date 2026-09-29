@@ -101,30 +101,30 @@ def login():
     email = request.form.get("email")
     password = request.form.get("password")
 
-    # Find the user by email
     cursor.execute(
-        "SELECT id, username, email, password FROM users WHERE email = %s",
+        """
+        SELECT id, username, email, password, role
+        FROM users
+        WHERE email = %s
+        """,
         (email,)
     )
 
     user = cursor.fetchone()
 
-    # Check whether the user exists
     if not user:
         return "Invalid email or password."
 
-    # Get the stored password hash
     stored_password = user[3]
 
-    # Compare entered password with stored hash
     if not check_password_hash(stored_password, password):
         return "Invalid email or password."
 
     session["user_id"] = user[0]
     session["username"] = user[1]
+    session["role"] = user[4]
 
     return f"Login successful! Welcome, {user[1]}"
-
 @app.route("/logout")
 def logout():
 
