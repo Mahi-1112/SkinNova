@@ -38,7 +38,7 @@
                 >
             </div>
 
-            <div class="form-group">
+<div class="form-group">
     <label for="password">Password</label>
 
     <input
@@ -49,6 +49,30 @@
         minlength="8"
         required
     >
+
+    <div class="password-requirements">
+        <p>Password must contain:</p>
+
+        <div id="length-rule" class="password-rule">
+            ✗ At least 8 characters
+        </div>
+
+        <div id="uppercase-rule" class="password-rule">
+            ✗ One uppercase letter
+        </div>
+
+        <div id="lowercase-rule" class="password-rule">
+            ✗ One lowercase letter
+        </div>
+
+        <div id="number-rule" class="password-rule">
+            ✗ One number
+        </div>
+
+        <div id="special-rule" class="password-rule">
+            ✗ One special character
+        </div>
+    </div>
 </div>
 
 <div class="form-group">
@@ -62,6 +86,8 @@
         minlength="8"
         required
     >
+
+    <div id="password-match" class="password-match"></div>
 </div>
 
 {% if error %}

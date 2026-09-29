@@ -132,3 +132,43 @@
 .auth-container .auth-card {
     width: 100%;
 }
+
+/* ===============================
+   PASSWORD VALIDATION
+   =============================== */
+
+.password-requirements {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.password-requirements p {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.password-rule {
+    color: #d32f2f;
+    margin: 3px 0;
+}
+
+.password-rule.valid {
+    color: #2e7d32;
+}
+
+.password-match {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.password-match.valid {
+    color: #2e7d32;
+}
+
+.auth-error {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}

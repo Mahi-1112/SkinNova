@@ -256,7 +256,7 @@ def logout():
 
     session.clear()
 
-    return "You have been logged out."
+    return redirect(url_for("home"))
 
 @app.route("/profile")
 def profile():
