@@ -186,4 +186,4 @@ def edit_allergies():
 
     conn.commit()
 
-    return redirect(url_for("profile"))
+    return redirect(url_for("profile.profile"))
