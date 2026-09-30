@@ -265,31 +265,31 @@
 
         <div class="nav-title">Management</div>
 
-        <a href="#" class="nav-link">
-            Products
-        </a>
+<a href="#" class="nav-link">
+    Products
+</a>
 
-        <a href="#" class="nav-link">
-            Users
-        </a>
+<a href="#" class="nav-link">
+    Users
+</a>
 
-        <a href="#" class="nav-link">
-            Orders
-        </a>
+<a href="{{ url_for('admin.orders') }}" class="nav-link">
+    Orders
+</a>
 
-        <div class="nav-title">SkinNova</div>
+<div class="nav-title">SkinNova</div>
 
-        <a href="#" class="nav-link">
-            Assessments
-        </a>
+<a href="{{ url_for('admin.assessments') }}" class="nav-link">
+    Assessments
+</a>
 
-        <a href="#" class="nav-link">
-            Allergies
-        </a>
+<a href="{{ url_for('admin.allergies') }}" class="nav-link">
+    Allergies
+</a>
 
-        <a href="#" class="nav-link">
-            Recommendations
-        </a>
+<a href="{{ url_for('admin.recommendations') }}" class="nav-link">
+    Recommendations
+</a>
 
        <a href="{{ url_for('admin.logout') }}"
    class="nav-link logout">

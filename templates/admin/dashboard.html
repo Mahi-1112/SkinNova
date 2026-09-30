@@ -50,6 +50,95 @@
         </div>
     </div>
 
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div>
+            <h3>{{ total_orders }}</h3>
+            <p>Total Orders</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div>
+            <h3>₹{{ "%.2f"|format(total_revenue) }}</h3>
+            <p>Total Revenue</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div>
+            <h3>{{ pending_orders }}</h3>
+            <p>Pending Orders</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div>
+            <h3>{{ delivered_orders }}</h3>
+            <p>Delivered Orders</p>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="admin-section">
+
+    <h2>Recent Orders</h2>
+
+    {% if recent_orders %}
+
+    <div class="recent-orders">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in recent_orders %}
+
+                <tr>
+                    <td>
+                        <a href="{{ url_for('admin.order_detail', order_id=order[0]) }}">
+                            #{{ order[0] }}
+                        </a>
+                    </td>
+
+                    <td>{{ order[1] }}</td>
+
+                    <td>₹{{ "%.2f"|format(order[2]) }}</td>
+
+                    <td>{{ order[3] }}</td>
+
+                    <td>{{ order[4].strftime('%d %b %Y') }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <p>No orders found.</p>
+
+    {% endif %}
+
 </div>
 
 
@@ -75,7 +164,7 @@
             </div>
         </a>
 
-        <a href="#" class="management-card">
+        <a href="{{ url_for('admin.orders') }}" class="management-card">
             <span>📦</span>
             <div>
                 <h3>Orders</h3>
@@ -83,11 +172,27 @@
             </div>
         </a>
 
-        <a href="#" class="management-card">
+        <a href="{{ url_for('admin.assessments') }}" class="management-card">
             <span>🧠</span>
             <div>
                 <h3>Assessments</h3>
                 <p>Review skin assessment results.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('admin.allergies') }}" class="management-card">
+            <span>⚠️</span>
+            <div>
+                <h3>Allergies</h3>
+                <p>Manage allergies and user allergy information.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('admin.recommendations') }}" class="management-card">
+            <span>💡</span>
+            <div>
+                <h3>Recommendations</h3>
+                <p>View products organized by skin type.</p>
             </div>
         </a>
 

@@ -6,7 +6,7 @@
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    padding: 110px 30px 70px;
+    padding: 140px 30px 70px;
     min-height: calc(100vh - 80px);
 }
 
@@ -17,24 +17,43 @@
     margin-bottom: 40px;
 }
 
-/* Profile card */
+
+/* =========================
+   PROFILE CARD
+========================= */
 
 .profile-card {
-    background: #ffffff;
+    width: calc(100% - 40px);
     max-width: 650px;
-    margin: 0 auto;
-    padding: 40px;
-    border-radius: 24px;
+    margin: 50px auto 30px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 22px;
     border: 1px solid #f0dce3;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    text-align: center;
 }
 
 .profile-card h2 {
     color: #d97a9a;
     font-size: 24px;
     margin-bottom: 25px;
-    text-align: center;
 }
+
+.profile-card p {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 18px;
+    margin: 10px 0;
+    background: #fff9f8;
+    border-radius: 10px;
+    color: #555;
+}
+
+
+/* =========================
+   PROFILE INFORMATION
+========================= */
 
 .profile-info {
     display: flex;
@@ -57,124 +76,10 @@
     color: #2c2c2c;
 }
 
-/* Profile buttons */
-
-.profile-actions {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-.profile-actions a {
-    display: inline-block;
-    padding: 12px 25px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: 0.25s ease;
-}
-
-.profile-actions .primary {
-    background: #d97a9a;
-    color: white;
-}
-
-.profile-actions .primary:hover {
-    background: #c6688a;
-    transform: translateY(-2px);
-}
-
-.profile-actions .secondary {
-    border: 1px solid #d97a9a;
-    color: #d97a9a;
-    background: white;
-}
-
-.profile-actions .secondary:hover {
-    background: #d97a9a;
-    color: white;
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-
-    .profile-page {
-        padding: 100px 18px 50px;
-    }
-
-    .profile-page h1 {
-        font-size: 30px;
-    }
-
-    .profile-card {
-        padding: 25px 20px;
-    }
-
-    .profile-info p {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .profile-actions {
-        flex-direction: column;
-    }
-
-    .profile-actions a {
-        text-align: center;
-    }
-}
 
 /* =========================
-   PROFILE PAGE SECTIONS
+   PROFILE PAGE BUTTONS
 ========================= */
-
-body {
-    background: #fff9f8;
-}
-
-
-/* Page heading */
-
-body > main > h1 {
-    padding-top: 110px;
-    text-align: center;
-    color: #2c2c2c;
-    font-size: 38px;
-    margin-bottom: 35px;
-}
-
-
-/* Profile card */
-
-.profile-card {
-    width: calc(100% - 40px);
-    max-width: 650px;
-    margin: 0 auto 30px;
-    padding: 35px;
-    background: #ffffff;
-    border-radius: 22px;
-    border: 1px solid #f0dce3;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-    text-align: center;
-}
-
-.profile-card h2 {
-    color: #d97a9a;
-    margin-bottom: 25px;
-}
-
-.profile-card p {
-    display: flex;
-    justify-content: space-between;
-    padding: 14px 18px;
-    margin: 10px 0;
-    background: #fff9f8;
-    border-radius: 10px;
-    color: #555;
-}
 
 .profile-card a,
 .allergies-section > a {
@@ -251,9 +156,6 @@ body > main > h1 {
     margin-bottom: 25px;
 }
 
-
-/* Individual assessment */
-
 .assessment-card {
     background: #ffffff;
     border: 1px solid #f0dce3;
@@ -287,25 +189,199 @@ body > main > h1 {
 }
 
 
-/* Mobile */
+/* =========================
+   EDIT PROFILE FORM
+========================= */
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #2c2c2c;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #e6cfd7;
+    border-radius: 10px;
+    background: #fff9f8;
+    color: #333;
+    font-size: 15px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.form-group input:focus {
+    border-color: #d97a9a;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(217, 122, 154, 0.12);
+}
+
+
+/* =========================
+   PROFILE VALIDATION ERROR
+========================= */
+
+.profile-error {
+    background: #fff0f2;
+    color: #c94f70;
+    border: 1px solid #f0b9c7;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* =========================
+   EDIT PROFILE / ALLERGY
+   ACTION BUTTONS
+========================= */
+
+.profile-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.profile-actions > button,
+.profile-actions > a {
+    box-sizing: border-box;
+    width: 155px;
+    min-width: 155px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+
+    flex-shrink: 0;
+}
+
+.profile-actions > button {
+    border: none;
+    background: #d97a9a;
+    color: white;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.profile-actions > button:hover {
+    background: #c6688a;
+    transform: translateY(-2px);
+}
+
+.profile-actions > a {
+    border: 1px solid #d97a9a;
+    background: white;
+    color: #d97a9a;
+    transition: 0.25s ease;
+}
+
+.profile-actions > a:hover {
+    background: #d97a9a;
+    color: white;
+}
+
+
+/* =========================
+   EDIT ALLERGIES FORM
+========================= */
+
+.allergy-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.allergy-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: #fff9f8;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #555;
+    transition: 0.2s ease;
+}
+
+.allergy-option:hover {
+    background: #fdf0f3;
+}
+
+.allergy-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: #d97a9a;
+    cursor: pointer;
+}
+
+.allergy-option span {
+    flex: 1;
+}
+
+
+/* =========================
+   PAGE BACKGROUND
+========================= */
+
+body {
+    background: #fff9f8;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 600px) {
 
-    body > main > h1 {
-        padding-top: 95px;
+    .profile-page {
+        padding: 100px 18px 50px;
+    }
+
+    .profile-page h1 {
         font-size: 30px;
     }
 
-    .profile-card,
-    .allergies-section {
+    .profile-card {
         width: calc(100% - 30px);
         padding: 25px 20px;
     }
 
-    .profile-card p {
+    .profile-info p {
         flex-direction: column;
         gap: 5px;
-        text-align: left;
     }
 
     .assessment-history {
@@ -315,5 +391,20 @@ body > main > h1 {
 
     .assessment-card {
         padding: 22px 18px;
+    }
+
+    /* Keep edit buttons side-by-side */
+    .profile-actions {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .profile-actions > button,
+    .profile-actions > a {
+        width: 140px;
+        min-width: 140px;
+        height: 45px;
+        font-size: 14px;
     }
 }

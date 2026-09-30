@@ -1,0 +1,411 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Order #{{ order[0] }} | SkinNova{% endblock %}
+
+{% block page_heading %}
+Order #{{ order[0] }}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .order-details-page {
+        width: 100%;
+    }
+
+    .order-details-header {
+        margin-bottom: 25px;
+    }
+
+    .order-details-header h1 {
+        color: #5d4e70;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .order-details-header p {
+        color: #8b7f8e;
+        font-size: 14px;
+    }
+
+    .order-info-card,
+    .products-card {
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(117, 100, 135, 0.08);
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .card-title {
+        color: #5d4e70;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .order-info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .info-item {
+        background: #fff8fb;
+        border: 1px solid #ead9e3;
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    .info-label {
+        display: block;
+        color: #8b7f8e;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .info-value {
+        color: #302b3d;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .order-total-value {
+        color: #756487;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .status-form {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .status-select {
+        padding: 9px 12px;
+        border: 1px solid #ead9e3;
+        border-radius: 9px;
+        background: #ffffff;
+        color: #302b3d;
+        font-size: 14px;
+        cursor: pointer;
+        outline: none;
+    }
+
+    .status-select:focus {
+        border-color: #d79abb;
+        box-shadow: 0 0 0 3px rgba(215, 154, 187, 0.15);
+    }
+
+    .update-status-btn {
+        padding: 9px 15px;
+        border: none;
+        border-radius: 9px;
+        background: #756487;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .update-status-btn:hover {
+        background: #5d4e70;
+        transform: translateY(-1px);
+    }
+
+    .products-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .products-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+    }
+
+    .products-table th {
+        background: #f8dce9;
+        color: #5d4e70;
+        text-align: left;
+        padding: 14px 16px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .products-table td {
+        padding: 15px 16px;
+        border-bottom: 1px solid #ead9e3;
+        color: #625b69;
+        font-size: 14px;
+    }
+
+    .products-table tbody tr:hover {
+        background: #fff8fb;
+    }
+
+    .products-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .product-name {
+        color: #302b3d;
+        font-weight: 600;
+    }
+
+    .product-brand {
+        color: #8b7f8e;
+    }
+
+    .quantity {
+        font-weight: 600;
+        color: #5d4e70;
+    }
+
+    .price {
+        white-space: nowrap;
+    }
+
+    .subtotal {
+        color: #756487;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 17px;
+        border-radius: 9px;
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        color: #756487;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .back-btn:hover {
+        background: #f8dce9;
+        color: #5d4e70;
+    }
+
+    @media (max-width: 700px) {
+
+        .order-info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .order-info-card,
+        .products-card {
+            padding: 18px;
+        }
+
+        .status-form {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .status-select,
+        .update-status-btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="order-details-page">
+
+    <div class="order-details-header">
+        <h1>Order #{{ order[0] }}</h1>
+        <p>View customer information, products and order status.</p>
+    </div>
+
+
+    <!-- Order Information -->
+    <div class="order-info-card">
+
+        <div class="card-title">
+            Order Information
+        </div>
+
+        <div class="order-info-grid">
+
+            <div class="info-item">
+                <span class="info-label">Customer</span>
+                <span class="info-value">
+                    {{ order[4] }}
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Email</span>
+                <span class="info-value">
+                    {{ order[5] }}
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Total Amount</span>
+                <span class="order-total-value">
+                    ₹{{ "%.2f"|format(order[1]) }}
+                </span>
+            </div>
+
+            <div class="info-item">
+
+                <span class="info-label">Order Status</span>
+
+                <form method="POST"
+                      action="{{ url_for('admin.update_order_status', order_id=order[0]) }}"
+                      class="status-form">
+
+                    <select name="status" class="status-select">
+
+                        <option value="Pending"
+                            {% if order[2] == "Pending" %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="Processing"
+                            {% if order[2] == "Processing" %}selected{% endif %}>
+                            Processing
+                        </option>
+
+                        <option value="Shipped"
+                            {% if order[2] == "Shipped" %}selected{% endif %}>
+                            Shipped
+                        </option>
+
+                        <option value="Delivered"
+                            {% if order[2] == "Delivered" %}selected{% endif %}>
+                            Delivered
+                        </option>
+
+                        <option value="Cancelled"
+                            {% if order[2] == "Cancelled" %}selected{% endif %}>
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                    <button type="submit" class="update-status-btn">
+                        Update
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="info-item">
+
+                <span class="info-label">Order Date</span>
+
+                <span class="info-value">
+                    {{ order[3].strftime("%d %b %Y, %I:%M %p") }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Ordered Products -->
+    <div class="products-card">
+
+        <div class="card-title">
+            Ordered Products
+        </div>
+
+        {% if items %}
+
+        <div class="products-table-wrapper">
+
+            <table class="products-table">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Brand</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in items %}
+
+                    <tr>
+
+                        <td>
+                            <span class="product-name">
+                                {{ item[0] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="product-brand">
+                                {{ item[1] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="quantity">
+                                {{ item[2] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="price">
+                                ₹{{ "%.2f"|format(item[3]) }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="subtotal">
+                                ₹{{ "%.2f"|format(item[2] * item[3]) }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p style="color: #8b7f8e;">
+            No products found for this order.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Back Button -->
+    <a href="{{ url_for('admin.orders') }}" class="back-btn">
+        ← Back to Orders
+    </a>
+
+</div>
+
+{% endblock %}

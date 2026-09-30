@@ -1,0 +1,232 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Recommendations | SkinNova{% endblock %}
+
+{% block page_heading %}
+Recommendations
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .recommendations-page {
+        width: 100%;
+    }
+
+    .recommendations-header {
+        margin-bottom: 25px;
+    }
+
+    .recommendations-header h1 {
+        color: #5d4e70;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .recommendations-header p {
+        color: #8b7f8e;
+        font-size: 14px;
+    }
+
+    .recommendations-card {
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(117, 100, 135, 0.08);
+        overflow: hidden;
+    }
+
+    .recommendations-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .recommendations-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 950px;
+    }
+
+    .recommendations-table th {
+        background: #f8dce9;
+        color: #5d4e70;
+        text-align: left;
+        padding: 15px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .recommendations-table td {
+        padding: 16px;
+        border-bottom: 1px solid #ead9e3;
+        color: #625b69;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .recommendations-table tbody tr {
+        transition: 0.2s ease;
+    }
+
+    .recommendations-table tbody tr:hover {
+        background: #fff8fb;
+    }
+
+    .recommendations-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .product-name {
+        color: #302b3d;
+        font-weight: 600;
+    }
+
+    .product-brand {
+        color: #8b7f8e;
+    }
+
+    .product-category {
+        color: #625b69;
+    }
+
+    .skin-type {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #f8dce9;
+        color: #756487;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .product-price {
+        color: #756487;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .product-stock {
+        font-weight: 600;
+    }
+
+    .stock-available {
+        color: #756487;
+    }
+
+    .stock-out {
+        color: #b66a98;
+    }
+
+    .no-recommendations {
+        padding: 50px 20px;
+        text-align: center;
+        color: #8b7f8e;
+        font-size: 15px;
+    }
+
+    @media (max-width: 700px) {
+        .recommendations-header h1 {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="recommendations-page">
+
+    <div class="recommendations-header">
+        <h1>Product Recommendations</h1>
+        <p>View products associated with different skin types.</p>
+    </div>
+
+    <div class="recommendations-card">
+
+        {% if recommendations %}
+
+        <div class="recommendations-table-wrapper">
+
+            <table class="recommendations-table">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Brand</th>
+                        <th>Category</th>
+                        <th>Skin Type</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for product in recommendations %}
+
+                    <tr>
+
+                        <td>
+                            <span class="product-name">
+                                {{ product[1] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="product-brand">
+                                {{ product[2] or "—" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="product-category">
+                                {{ product[3] or "—" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="skin-type">
+                                {{ product[4] or "Not Set" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="product-price">
+                                ₹{{ "%.2f"|format(product[5] or 0) }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if product[6] > 0 %}
+                                <span class="product-stock stock-available">
+                                    {{ product[6] }}
+                                </span>
+                            {% else %}
+                                <span class="product-stock stock-out">
+                                    Out of Stock
+                                </span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-recommendations">
+            No products found.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

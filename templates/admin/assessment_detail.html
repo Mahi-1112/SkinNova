@@ -1,0 +1,251 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Assessment #{{ assessment[0] }} | SkinNova{% endblock %}
+
+{% block page_heading %}
+Assessment #{{ assessment[0] }}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .assessment-details-page {
+        width: 100%;
+    }
+
+    .assessment-details-header {
+        margin-bottom: 25px;
+    }
+
+    .assessment-details-header h1 {
+        color: #5d4e70;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .assessment-details-header p {
+        color: #8b7f8e;
+        font-size: 14px;
+    }
+
+    .assessment-info-card,
+    .scores-card {
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(117, 100, 135, 0.08);
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .card-title {
+        color: #5d4e70;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .assessment-info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .info-item {
+        background: #fff8fb;
+        border: 1px solid #ead9e3;
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    .info-label {
+        display: block;
+        color: #8b7f8e;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .info-value {
+        color: #302b3d;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .skin-type-value {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #f8dce9;
+        color: #756487;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .scores-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+
+    .score-card {
+        background: #fff8fb;
+        border: 1px solid #ead9e3;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .score-name {
+        color: #8b7f8e;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .score-value {
+        color: #5d4e70;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 17px;
+        border-radius: 9px;
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        color: #756487;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .back-btn:hover {
+        background: #f8dce9;
+        color: #5d4e70;
+    }
+
+    @media (max-width: 900px) {
+        .scores-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 700px) {
+        .assessment-info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .scores-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .assessment-info-card,
+        .scores-card {
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="assessment-details-page">
+
+    <div class="assessment-details-header">
+        <h1>Assessment #{{ assessment[0] }}</h1>
+        <p>View customer information and skin assessment results.</p>
+    </div>
+
+    <!-- Customer Information -->
+    <div class="assessment-info-card">
+
+        <div class="card-title">
+            Customer Information
+        </div>
+
+        <div class="assessment-info-grid">
+
+            <div class="info-item">
+                <span class="info-label">Customer</span>
+                <span class="info-value">
+                    {{ assessment[7] }}
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Email</span>
+                <span class="info-value">
+                    {{ assessment[8] }}
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Skin Type</span>
+                <span class="skin-type-value">
+                    {{ assessment[1] }}
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Assessment Date</span>
+                <span class="info-value">
+                    {{ assessment[6].strftime("%d %b %Y, %I:%M %p") }}
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Skin Scores -->
+    <div class="scores-card">
+
+        <div class="card-title">
+            Skin Type Scores
+        </div>
+
+        <div class="scores-grid">
+
+            <div class="score-card">
+                <div class="score-name">Dry</div>
+                <div class="score-value">
+                    {{ assessment[2] }}
+                </div>
+            </div>
+
+            <div class="score-card">
+                <div class="score-name">Oily</div>
+                <div class="score-value">
+                    {{ assessment[3] }}
+                </div>
+            </div>
+
+            <div class="score-card">
+                <div class="score-name">Normal</div>
+                <div class="score-value">
+                    {{ assessment[4] }}
+                </div>
+            </div>
+
+            <div class="score-card">
+                <div class="score-name">Combination</div>
+                <div class="score-value">
+                    {{ assessment[5] }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('admin.assessments') }}" class="back-btn">
+        ← Back to Assessments
+    </a>
+
+</div>
+{% endblock %}

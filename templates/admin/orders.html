@@ -1,0 +1,252 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Orders | SkinNova{% endblock %}
+
+{% block page_heading %}
+Orders
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .orders-page {
+        width: 100%;
+    }
+
+    .orders-header {
+        margin-bottom: 25px;
+    }
+
+    .orders-header h1 {
+        color: #5d4e70;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .orders-header p {
+        color: #8b7f8e;
+        font-size: 14px;
+    }
+
+    .orders-card {
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(117, 100, 135, 0.08);
+        overflow: hidden;
+    }
+
+    .orders-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+    .orders-table th {
+        background: #f8dce9;
+        color: #5d4e70;
+        text-align: left;
+        padding: 16px 18px;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .orders-table td {
+        padding: 17px 18px;
+        border-bottom: 1px solid #ead9e3;
+        color: #625b69;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .orders-table tbody tr {
+        transition: 0.2s ease;
+    }
+
+    .orders-table tbody tr:hover {
+        background: #fff8fb;
+    }
+
+    .orders-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .order-id {
+        color: #5d4e70;
+        font-weight: 700;
+    }
+
+    .customer-name {
+        color: #302b3d;
+        font-weight: 600;
+    }
+
+    .customer-email {
+        color: #8b7f8e;
+    }
+
+    .order-total {
+        color: #5d4e70;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .order-status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #f8dce9;
+        color: #756487;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .order-date {
+        white-space: nowrap;
+        color: #777184;
+    }
+
+    .view-order-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 16px;
+        border-radius: 9px;
+        background: #756487;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .view-order-btn:hover {
+        background: #5d4e70;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+    .no-orders {
+        padding: 50px 20px;
+        text-align: center;
+        color: #8b7f8e;
+        font-size: 15px;
+    }
+
+    @media (max-width: 700px) {
+        .orders-header h1 {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="orders-page">
+
+    <div class="orders-header">
+        <h1>Order Management</h1>
+        <p>View and manage customer orders.</p>
+    </div>
+
+    <div class="orders-card">
+
+        {% if orders %}
+
+        <div class="orders-table-wrapper">
+
+            <table class="orders-table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Order Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>
+                            <span class="order-id">
+                                #{{ order[0] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="customer-name">
+                                {{ order[1] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="customer-email">
+                                {{ order[2] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="order-total">
+                                ₹{{ "%.2f"|format(order[3]) }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="order-status">
+                                {{ order[4] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="order-date">
+                                {{ order[5].strftime("%d %b %Y, %I:%M %p") }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a href="{{ url_for('admin.order_detail', order_id=order[0]) }}"
+                               class="view-order-btn">
+                                View Details
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-orders">
+            No orders found.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

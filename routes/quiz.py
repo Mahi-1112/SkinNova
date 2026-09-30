@@ -185,6 +185,52 @@ def result():
 
         conn.commit()
 
+        # Get user's allergies
+        cursor.execute(
+            """
+            SELECT a.name
+            FROM allergies a
+            JOIN user_allergies ua
+                ON a.id = ua.allergy_id
+            WHERE ua.user_id = %s
+            """,
+            (user_id,)
+        )
+
+        user_allergies = [row[0].lower() for row in cursor.fetchall()]
+
+        # Get products suitable for the detected skin type
+        product_skin_type = skin_type.replace(" Skin", "")
+
+        cursor.execute(
+            """
+            SELECT id, name, brand, price, skin_type,
+                   description, category, ingredients, image, stock
+            FROM products
+            WHERE LOWER(skin_type) = LOWER(%s)
+            ORDER BY id
+            """,
+            (product_skin_type,)
+        )
+
+        products = cursor.fetchall()
+
+        # Remove products containing user's allergens
+        safe_products = []
+
+        for product in products:
+            ingredients = (product[7] or "").lower()
+
+            has_allergy = any(
+                allergy in ingredients
+                for allergy in user_allergies
+            )
+
+            if not has_allergy:
+                safe_products.append(product)
+
+        products = safe_products
+
     return render_template(
         "result.html",
         skin_type=skin_type,
@@ -193,5 +239,6 @@ def result():
         dry_score=dry_score,
         normal_score=normal_score,
         oily_score=oily_score,
-        combination_score=combination_score
+        combination_score=combination_score,
+        products=products
     )

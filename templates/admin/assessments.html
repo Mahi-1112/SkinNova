@@ -1,0 +1,262 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Assessments | SkinNova{% endblock %}
+
+{% block page_heading %}
+Assessments
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .assessments-page {
+        width: 100%;
+    }
+
+    .assessments-header {
+        margin-bottom: 25px;
+    }
+
+    .assessments-header h1 {
+        color: #5d4e70;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .assessments-header p {
+        color: #8b7f8e;
+        font-size: 14px;
+    }
+
+    .assessments-card {
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(117, 100, 135, 0.08);
+        overflow: hidden;
+    }
+
+    .assessments-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .assessments-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1000px;
+    }
+
+    .assessments-table th {
+        background: #f8dce9;
+        color: #5d4e70;
+        text-align: left;
+        padding: 15px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .assessments-table td {
+        padding: 16px;
+        border-bottom: 1px solid #ead9e3;
+        color: #625b69;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .assessments-table tbody tr {
+        transition: 0.2s ease;
+    }
+
+    .assessments-table tbody tr:hover {
+        background: #fff8fb;
+    }
+
+    .assessments-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .assessment-id {
+        color: #5d4e70;
+        font-weight: 700;
+    }
+
+    .customer-name {
+        color: #302b3d;
+        font-weight: 600;
+    }
+
+    .customer-email {
+        color: #8b7f8e;
+    }
+
+    .skin-type {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #f8dce9;
+        color: #756487;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .score {
+        color: #5d4e70;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .assessment-date {
+        white-space: nowrap;
+        color: #777184;
+    }
+
+    .no-assessments {
+        padding: 50px 20px;
+        text-align: center;
+        color: #8b7f8e;
+        font-size: 15px;
+    }
+
+    .view-assessment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 15px;
+    border-radius: 9px;
+    background: #756487;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.view-assessment-btn:hover {
+    background: #5d4e70;
+    transform: translateY(-1px);
+    color: white;
+}
+
+    @media (max-width: 700px) {
+        .assessments-header h1 {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="assessments-page">
+
+    <div class="assessments-header">
+        <h1>Skin Assessment Management</h1>
+        <p>View customer skin assessment results and scores.</p>
+    </div>
+
+    <div class="assessments-card">
+
+        {% if assessments %}
+
+        <div class="assessments-table-wrapper">
+
+            <table class="assessments-table">
+
+                <thead>
+                    <tr>
+                        <th>Assessment ID</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Skin Type</th>
+                        <th>Dry</th>
+                        <th>Oily</th>
+                        <th>Normal</th>
+                        <th>Combination</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for assessment in assessments %}
+
+                    <tr>
+
+                        <td>
+                            <span class="assessment-id">
+                                #{{ assessment[0] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="customer-name">
+                                {{ assessment[1] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="customer-email">
+                                {{ assessment[2] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="skin-type">
+                                {{ assessment[3] }}
+                            </span>
+                        </td>
+
+                        <td class="score">
+                            {{ assessment[4] }}
+                        </td>
+
+                        <td class="score">
+                            {{ assessment[5] }}
+                        </td>
+
+                        <td class="score">
+                            {{ assessment[6] }}
+                        </td>
+
+                        <td class="score">
+                            {{ assessment[7] }}
+                        </td>
+
+                        <td>
+    <span class="assessment-date">
+        {{ assessment[8].strftime("%d %b %Y, %I:%M %p") }}
+    </span>
+</td>
+
+<td>
+    <a href="{{ url_for('admin.assessment_detail', assessment_id=assessment[0]) }}"
+       class="view-assessment-btn">
+        View Details
+    </a>
+</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-assessments">
+            No skin assessments found.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

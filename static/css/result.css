@@ -242,3 +242,68 @@
         padding-bottom: 60px;
     }
 }
+
+/* =========================
+   RECOMMENDATION CARD LAYOUT
+========================= */
+
+.result-wrap .tips-section .row {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.result-wrap .tips-section .row > div {
+    padding: 0;
+    width: auto;
+}
+
+.result-wrap .tips-section .card {
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.result-wrap .tips-section .card-body {
+    padding: 18px;
+}
+
+.result-wrap .tips-section .card-title {
+    font-size: 18px;
+}
+
+.result-wrap .tips-section .card-text {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.result-wrap .tips-section .card-img-top {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.result-wrap .tips-section .card-body .btn-primary {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .result-wrap .tips-section .row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 500px) {
+    .result-wrap .tips-section .row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}

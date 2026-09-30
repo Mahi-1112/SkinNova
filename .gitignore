@@ -1,7 +1,16 @@
-venv/
+# Python
 __pycache__/
 *.pyc
+venv/
+.venv/
+
+# Environment
 .env
-*.env
-instance/
+
+# Database backups
+database/*_backup.sql
+
+# IDE
 .vscode/
+.idea/
+instance/

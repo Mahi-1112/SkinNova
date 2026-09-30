@@ -2,37 +2,47 @@
 
 {% block content %}
 
-<div class="profile-container">
+<div class="profile-page">
 
     <h1>My Allergies</h1>
 
-    <p>Select any ingredients you are allergic or sensitive to:</p>
+    <div class="profile-card">
 
-    <form method="POST" action="/edit-allergies">
+        <h2>Select Your Allergies</h2>
 
-        {% for allergy in all_allergies %}
+        <p style="color: #666; margin-bottom: 25px;">
+            Select any ingredients you are allergic or sensitive to.
+        </p>
 
-            <div>
-                <input
-                    type="checkbox"
-                    id="allergy-{{ allergy[0] }}"
-                    name="allergies"
-                    value="{{ allergy[0] }}"
-                    {% if allergy[0] in selected_allergies %}
-                        checked
-                    {% endif %}
-                >
+        <form method="POST" action="/edit-allergies">
 
-                <label for="allergy-{{ allergy[0] }}">
-                    {{ allergy[1] }}
+            <div class="allergy-form">
+
+                {% for allergy in all_allergies %}
+
+                <label class="allergy-option">
+                    <input
+                        type="checkbox"
+                        name="allergies"
+                        value="{{ allergy[0] }}"
+                        {% if allergy[0] in selected_allergies %}checked{% endif %}
+                    >
+
+                    <span>{{ allergy[1] }}</span>
                 </label>
+
+                {% endfor %}
+
             </div>
 
-        {% endfor %}
+            <div class="profile-actions">
+                <button type="submit" class="primary">Save Allergies</button>
+                <a href="{{ url_for('profile.profile') }}" class="secondary">Cancel</a>
+            </div>
 
-        <button type="submit">Save Allergies</button>
+        </form>
 
-    </form>
+    </div>
 
 </div>
 

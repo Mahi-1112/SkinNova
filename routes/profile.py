@@ -82,15 +82,38 @@ def edit_profile():
     if request.method == "GET":
         return render_template("edit_profile.html", user=user)
 
-    username = request.form.get("username")
-    email = request.form.get("email")
+    username = request.form.get("username", "").strip()
+    email = request.form.get("email", "").strip().lower()
 
+    # Required fields
     if not username or not email:
-        return "Username and email are required."
+        return render_template(
+            "edit_profile.html",
+            user=user,
+            error="Username and email are required."
+        )
 
+    # Username validation
+    if len(username) < 3:
+        return render_template(
+            "edit_profile.html",
+            user=user,
+            error="Username must be at least 3 characters long."
+        )
+
+    # Email validation
+    if "@" not in email or "." not in email.split("@")[-1]:
+        return render_template(
+            "edit_profile.html",
+            user=user,
+            error="Please enter a valid email address."
+        )
+
+    # Check username
     cursor.execute(
         """
-        SELECT id FROM users
+        SELECT id
+        FROM users
         WHERE username = %s AND id != %s
         """,
         (username, user_id)
@@ -99,11 +122,17 @@ def edit_profile():
     existing_username = cursor.fetchone()
 
     if existing_username:
-        return "Username is already taken. Please choose another username."
+        return render_template(
+            "edit_profile.html",
+            user=user,
+            error="This username is already taken. Please choose another."
+        )
 
+    # Check email
     cursor.execute(
         """
-        SELECT id FROM users
+        SELECT id
+        FROM users
         WHERE email = %s AND id != %s
         """,
         (email, user_id)
@@ -112,12 +141,18 @@ def edit_profile():
     existing_email = cursor.fetchone()
 
     if existing_email:
-        return "Email is already registered. Please use another email."
+        return render_template(
+            "edit_profile.html",
+            user=user,
+            error="An account with this email already exists."
+        )
 
+    # Update profile
     cursor.execute(
         """
         UPDATE users
-        SET username = %s, email = %s
+        SET username = %s,
+            email = %s
         WHERE id = %s
         """,
         (username, email, user_id)
@@ -127,8 +162,7 @@ def edit_profile():
 
     session["username"] = username
 
-    return "Profile updated successfully."
-
+    return redirect(url_for("profile.profile"))
 
 @profile_bp.route("/edit-allergies", methods=["GET", "POST"])
 def edit_allergies():

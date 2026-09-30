@@ -1,0 +1,284 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Allergies | SkinNova{% endblock %}
+
+{% block page_heading %}
+Allergies
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .allergies-page {
+        width: 100%;
+    }
+
+    .allergies-header {
+        margin-bottom: 25px;
+    }
+
+    .allergies-header h1 {
+        color: #5d4e70;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .allergies-header p {
+        color: #8b7f8e;
+        font-size: 14px;
+    }
+
+    .allergy-add-card,
+    .allergies-list-card {
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(117, 100, 135, 0.08);
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .card-title {
+        color: #5d4e70;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .add-allergy-form {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .allergy-input {
+        flex: 1;
+        max-width: 450px;
+        padding: 11px 14px;
+        border: 1px solid #ead9e3;
+        border-radius: 9px;
+        background: #ffffff;
+        color: #302b3d;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .allergy-input:focus {
+        border-color: #d79abb;
+        box-shadow: 0 0 0 3px rgba(215, 154, 187, 0.15);
+    }
+
+    .add-allergy-btn {
+        padding: 11px 18px;
+        border: none;
+        border-radius: 9px;
+        background: #756487;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .add-allergy-btn:hover {
+        background: #5d4e70;
+        transform: translateY(-1px);
+    }
+
+    .allergies-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .allergies-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+    }
+
+    .allergies-table th {
+        background: #f8dce9;
+        color: #5d4e70;
+        text-align: left;
+        padding: 15px 16px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .allergies-table td {
+        padding: 16px;
+        border-bottom: 1px solid #ead9e3;
+        color: #625b69;
+        font-size: 14px;
+    }
+
+    .allergies-table tbody tr {
+        transition: 0.2s ease;
+    }
+
+    .allergies-table tbody tr:hover {
+        background: #fff8fb;
+    }
+
+    .allergies-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .allergy-id {
+        color: #5d4e70;
+        font-weight: 700;
+    }
+
+    .allergy-name {
+        color: #302b3d;
+        font-weight: 600;
+    }
+
+    .user-count {
+        display: inline-block;
+        min-width: 35px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #f8dce9;
+        color: #756487;
+        font-size: 12px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .no-allergies {
+        padding: 40px 20px;
+        text-align: center;
+        color: #8b7f8e;
+        font-size: 15px;
+    }
+
+    @media (max-width: 700px) {
+        .allergies-header h1 {
+            font-size: 24px;
+        }
+
+        .add-allergy-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .allergy-input {
+            max-width: none;
+            width: 100%;
+        }
+
+        .add-allergy-btn {
+            width: 100%;
+        }
+
+        .allergy-add-card,
+        .allergies-list-card {
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="allergies-page">
+
+    <div class="allergies-header">
+        <h1>Allergy Management</h1>
+        <p>Manage skincare allergies used by SkinNova users.</p>
+    </div>
+
+    <!-- Add Allergy -->
+    <div class="allergy-add-card">
+
+        <div class="card-title">
+            Add New Allergy
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('admin.add_allergy') }}"
+              class="add-allergy-form">
+
+            <input
+                type="text"
+                name="name"
+                class="allergy-input"
+                placeholder="Enter allergy name"
+                maxlength="100"
+                required
+            >
+
+            <button type="submit" class="add-allergy-btn">
+                + Add Allergy
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Allergy List -->
+    <div class="allergies-list-card">
+
+        <div class="card-title">
+            Available Allergies
+        </div>
+
+        {% if allergies %}
+
+        <div class="allergies-table-wrapper">
+
+            <table class="allergies-table">
+
+                <thead>
+                    <tr>
+                        <th>Allergy ID</th>
+                        <th>Allergy Name</th>
+                        <th>Users</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for allergy in allergies %}
+
+                    <tr>
+
+                        <td>
+                            <span class="allergy-id">
+                                #{{ allergy[0] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="allergy-name">
+                                {{ allergy[1] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="user-count">
+                                {{ allergy[2] }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-allergies">
+            No allergies found.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

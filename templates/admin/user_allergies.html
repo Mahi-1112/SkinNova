@@ -1,0 +1,181 @@
+{% extends "admin/base.html" %}
+
+{% block title %}User Allergies | SkinNova{% endblock %}
+
+{% block page_heading %}
+User Allergies
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .user-allergies-page {
+        width: 100%;
+    }
+
+    .user-allergies-header {
+        margin-bottom: 25px;
+    }
+
+    .user-allergies-header h1 {
+        color: #5d4e70;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .user-allergies-header p {
+        color: #8b7f8e;
+        font-size: 14px;
+    }
+
+    .user-allergies-card {
+        background: #ffffff;
+        border: 1px solid #ead9e3;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(117, 100, 135, 0.08);
+        overflow: hidden;
+    }
+
+    .user-allergies-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .user-allergies-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+    }
+
+    .user-allergies-table th {
+        background: #f8dce9;
+        color: #5d4e70;
+        text-align: left;
+        padding: 16px 18px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .user-allergies-table td {
+        padding: 17px 18px;
+        border-bottom: 1px solid #ead9e3;
+        color: #625b69;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .user-allergies-table tbody tr {
+        transition: 0.2s ease;
+    }
+
+    .user-allergies-table tbody tr:hover {
+        background: #fff8fb;
+    }
+
+    .user-allergies-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .customer-name {
+        color: #302b3d;
+        font-weight: 600;
+    }
+
+    .customer-email {
+        color: #8b7f8e;
+    }
+
+    .allergy-name {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #f8dce9;
+        color: #756487;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .no-user-allergies {
+        padding: 50px 20px;
+        text-align: center;
+        color: #8b7f8e;
+        font-size: 15px;
+    }
+
+    @media (max-width: 700px) {
+        .user-allergies-header h1 {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="user-allergies-page">
+
+    <div class="user-allergies-header">
+        <h1>User Allergy Records</h1>
+        <p>View allergies associated with SkinNova users.</p>
+    </div>
+
+    <div class="user-allergies-card">
+
+        {% if user_allergies %}
+
+        <div class="user-allergies-table-wrapper">
+
+            <table class="user-allergies-table">
+
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Allergy</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in user_allergies %}
+
+                    <tr>
+
+                        <td>
+                            <span class="customer-name">
+                                {{ record[0] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="customer-email">
+                                {{ record[1] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="allergy-name">
+                                {{ record[2] }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-user-allergies">
+            No user allergy records found.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}
