@@ -1,0 +1,98 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Admin Dashboard | SkinNova{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome to the SkinNova administration panel.</p>
+    </div>
+
+    <a href="{{ url_for('admin.logout') }}" class="admin-logout-btn">
+        Logout
+    </a>
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div>
+            <h3>{{ total_users }}</h3>
+            <p>Total Users</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🧴</div>
+        <div>
+            <h3>{{ total_products }}</h3>
+            <p>Total Products</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">✨</div>
+        <div>
+            <h3>{{ total_assessments }}</h3>
+            <p>Skin Assessments</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">♡</div>
+        <div>
+            <h3>{{ total_wishlist }}</h3>
+            <p>Wishlist Items</p>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="admin-section">
+
+    <h2>Management</h2>
+
+    <div class="management-grid">
+
+        <a href="#" class="management-card">
+            <span>🧴</span>
+            <div>
+                <h3>Products</h3>
+                <p>Add, edit and manage skincare products.</p>
+            </div>
+        </a>
+
+        <a href="#" class="management-card">
+            <span>👥</span>
+            <div>
+                <h3>Users</h3>
+                <p>View users and their SkinNova activity.</p>
+            </div>
+        </a>
+
+        <a href="#" class="management-card">
+            <span>📦</span>
+            <div>
+                <h3>Orders</h3>
+                <p>View and manage customer orders.</p>
+            </div>
+        </a>
+
+        <a href="#" class="management-card">
+            <span>🧠</span>
+            <div>
+                <h3>Assessments</h3>
+                <p>Review skin assessment results.</p>
+            </div>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
