@@ -2,51 +2,64 @@
 
 {% block title %}Admin Dashboard | SkinNova{% endblock %}
 
+{% block page_heading %}
+Admin Dashboard
+{% endblock %}
+
 {% block content %}
 
-<div class="admin-page-header">
+<!-- Page Header --><div class="admin-page-header">
     <div>
         <h1>Dashboard</h1>
         <p>Welcome to the SkinNova administration panel.</p>
     </div>
+</div><!-- Statistics --><div class="stats-grid"><!-- Users -->
+<div class="stat-card">
+    <div class="stat-icon">👥</div>
 
-    <a href="{{ url_for('admin.logout') }}" class="admin-logout-btn">
-        Logout
-    </a>
+    <div>
+        <h3>Total Users</h3>
+        <div class="number">
+            {{ total_users }}
+        </div>
+    </div>
 </div>
 
 
-<div class="stats-grid">
+<!-- Products -->
+<div class="stat-card">
+    <div class="stat-icon">🧴</div>
 
-    <div class="stat-card">
-        <div class="stat-icon">👥</div>
-        <div>
-            <h3>{{ total_users }}</h3>
-            <p>Total Users</p>
+    <div>
+        <h3>Total Products</h3>
+        <div class="number">
+            {{ total_products }}
         </div>
     </div>
+</div>
 
-    <div class="stat-card">
-        <div class="stat-icon">🧴</div>
-        <div>
-            <h3>{{ total_products }}</h3>
-            <p>Total Products</p>
+
+<!-- Assessments -->
+<div class="stat-card">
+    <div class="stat-icon">✨</div>
+
+    <div>
+        <h3>Skin Assessments</h3>
+        <div class="number">
+            {{ total_assessments }}
         </div>
     </div>
+</div>
 
-    <div class="stat-card">
-        <div class="stat-icon">✨</div>
-        <div>
-            <h3>{{ total_assessments }}</h3>
-            <p>Skin Assessments</p>
-        </div>
-    </div>
 
-    <div class="stat-card">
-        <div class="stat-icon">♡</div>
-        <div>
-            <h3>{{ total_wishlist }}</h3>
-            <p>Wishlist Items</p>
+<!-- Wishlist -->
+<div class="stat-card">
+    <div class="stat-icon">♡</div>
+
+    <div>
+        <h3>Wishlist Items</h3>
+        <div class="number">
+            {{ total_wishlist }}
         </div>
     </div>
 
@@ -141,29 +154,59 @@
 
 </div>
 
+</div><!-- Management --><div class="admin-section"><h2>Management</h2>
 
-<div class="admin-section">
+<div class="management-grid">
 
-    <h2>Management</h2>
+    <!-- Products -->
+    <a href="#" class="management-card">
 
-    <div class="management-grid">
+        <div class="management-icon">
+            🧴
+        </div>
 
-        <a href="#" class="management-card">
-            <span>🧴</span>
-            <div>
-                <h3>Products</h3>
-                <p>Add, edit and manage skincare products.</p>
-            </div>
-        </a>
+        <div>
+            <h3>Products</h3>
+            <p>
+                Add, edit and manage skincare products.
+            </p>
+        </div>
 
-        <a href="#" class="management-card">
-            <span>👥</span>
-            <div>
-                <h3>Users</h3>
-                <p>View users and their SkinNova activity.</p>
-            </div>
-        </a>
+    </a>
 
+
+    <!-- Users -->
+    <a href="#" class="management-card">
+
+        <div class="management-icon">
+            👥
+        </div>
+
+        <div>
+            <h3>Users</h3>
+            <p>
+                View users and their SkinNova activity.
+            </p>
+        </div>
+
+    </a>
+
+
+    <!-- Orders -->
+    <a href="#" class="management-card">
+
+        <div class="management-icon">
+            📦
+        </div>
+
+        <div>
+            <h3>Orders</h3>
+            <p>
+                View and manage customer orders.
+            </p>
+        </div>
+
+    </a>
         <a href="{{ url_for('admin.orders') }}" class="management-card">
             <span>📦</span>
             <div>
@@ -172,6 +215,22 @@
             </div>
         </a>
 
+
+    <!-- Assessments -->
+    <a href="#" class="management-card">
+
+        <div class="management-icon">
+            ✨
+        </div>
+
+        <div>
+            <h3>Assessments</h3>
+            <p>
+                Review skin assessment results.
+            </p>
+        </div>
+
+    </a>
         <a href="{{ url_for('admin.assessments') }}" class="management-card">
             <span>🧠</span>
             <div>
@@ -180,6 +239,7 @@
             </div>
         </a>
 
+</div>
         <a href="{{ url_for('admin.allergies') }}" class="management-card">
             <span>⚠️</span>
             <div>

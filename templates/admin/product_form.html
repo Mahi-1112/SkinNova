@@ -1,0 +1,373 @@
+{% extends "admin/base.html" %}
+
+{% block title %}
+{% if product %}
+Edit Product | SkinNova Admin
+{% else %}
+Add Product | SkinNova Admin
+{% endif %}
+{% endblock %}
+
+{% block page_heading %}
+{% if product %}
+Edit Product
+{% else %}
+Add Product
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+
+    <div>
+        <h1>
+            {% if product %}
+                Edit Product
+            {% else %}
+                Add Product
+            {% endif %}
+        </h1>
+
+        <p>
+            {% if product %}
+                Update the information for this skincare product.
+            {% else %}
+                Add a new skincare product to SkinNova.
+            {% endif %}
+        </p>
+    </div>
+
+    <a href="{{ url_for('admin.products') }}" class="btn btn-primary">
+        ← Back to Products
+    </a>
+
+</div>
+
+
+<div class="dashboard-card" style="max-width: 850px;">
+
+    <form
+        method="POST"
+        action="{% if product %}
+                    {{ url_for('admin.edit_product', product_id=product[0]) }}
+                {% else %}
+                    {{ url_for('admin.add_product') }}
+                {% endif %}"
+    >
+
+        <!-- PRODUCT NAME -->
+        <div class="form-group">
+
+            <label for="name">
+                Product Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ product[1] if product else '' }}"
+                placeholder="e.g. Gentle Foaming Cleanser"
+                required
+            >
+
+        </div>
+
+
+        <!-- BRAND -->
+        <div class="form-group">
+
+            <label for="brand">
+                Brand
+            </label>
+
+            <input
+                type="text"
+                id="brand"
+                name="brand"
+                value="{{ product[2] if product else '' }}"
+                placeholder="e.g. CeraLume"
+                required
+            >
+
+        </div>
+
+
+        <!-- PRICE -->
+        <div class="form-group">
+
+            <label for="price">
+                Price
+            </label>
+
+            <input
+                type="number"
+                id="price"
+                name="price"
+                value="{{ product[3] if product else '' }}"
+                placeholder="18.99"
+                step="0.01"
+                min="0"
+                required
+            >
+
+        </div>
+
+
+        <!-- SKIN TYPE -->
+        <div class="form-group">
+
+            <label for="skin_type">
+                Skin Type
+            </label>
+
+            <select
+                id="skin_type"
+                name="skin_type"
+                required
+            >
+
+                <option value="">
+                    Select Skin Type
+                </option>
+
+                <option
+                    value="Dry Skin"
+                    {% if product and product[4] == "Dry Skin" %}selected{% endif %}
+                >
+                    Dry Skin
+                </option>
+
+                <option
+                    value="Oily Skin"
+                    {% if product and product[4] == "Oily Skin" %}selected{% endif %}
+                >
+                    Oily Skin
+                </option>
+
+                <option
+                    value="Combination"
+                    {% if product and product[4] == "Combination" %}selected{% endif %}
+                >
+                    Combination
+                </option>
+
+                <option
+                    value="Normal Skin"
+                    {% if product and product[4] == "Normal Skin" %}selected{% endif %}
+                >
+                    Normal Skin
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- CATEGORY -->
+        <div class="form-group">
+
+            <label for="category">
+                Category
+            </label>
+
+            <select
+                id="category"
+                name="category"
+                required
+            >
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option
+                    value="Cleanser"
+                    {% if product and product[6] == "Cleanser" %}selected{% endif %}
+                >
+                    Cleanser
+                </option>
+
+                <option
+                    value="Serum"
+                    {% if product and product[6] == "Serum" %}selected{% endif %}
+                >
+                    Serum
+                </option>
+
+                <option
+                    value="Moisturizer"
+                    {% if product and product[6] == "Moisturizer" %}selected{% endif %}
+                >
+                    Moisturizer
+                </option>
+
+                <option
+                    value="Sunscreen"
+                    {% if product and product[6] == "Sunscreen" %}selected{% endif %}
+                >
+                    Sunscreen
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- INGREDIENTS -->
+        <div class="form-group">
+
+            <label for="ingredients">
+                Ingredients
+            </label>
+
+            <textarea
+                id="ingredients"
+                name="ingredients"
+                rows="4"
+                placeholder="e.g. Hyaluronic Acid, Ceramides, Niacinamide"
+            >{{ product[7] if product else '' }}</textarea>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+        <div class="form-group">
+
+            <label for="description">
+                Description
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                placeholder="Describe the product..."
+                required
+            >{{ product[5] if product else '' }}</textarea>
+
+        </div>
+
+
+        <!-- IMAGE -->
+        <div class="form-group">
+
+            <label for="image">
+                Product Image
+            </label>
+
+            <input
+                type="text"
+                id="image"
+                name="image"
+                value="{{ product[8] if product else '' }}"
+                placeholder="Image filename or URL"
+            >
+
+        </div>
+
+
+        <!-- STOCK -->
+        <div class="form-group">
+
+            <label for="stock">
+                Stock Quantity
+            </label>
+
+            <input
+                type="number"
+                id="stock"
+                name="stock"
+                value="{{ product[9] if product else '' }}"
+                placeholder="100"
+                min="0"
+                required
+            >
+
+        </div>
+
+
+        <!-- BUTTONS -->
+        <div
+            style="
+                display: flex;
+                gap: 12px;
+                margin-top: 25px;
+            "
+        >
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+
+                {% if product %}
+                    Update Product
+                {% else %}
+                    Add Product
+                {% endif %}
+
+            </button>
+
+
+            <a
+                href="{{ url_for('admin.products') }}"
+                class="btn"
+                style="
+                    background: #f8dce9;
+                    color: #5d4e70;
+                "
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<style>
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #5d4e70;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ead9e3;
+    border-radius: 10px;
+    background: #fff;
+    color: #302b3d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d79abb;
+    box-shadow: 0 0 0 3px rgba(215, 154, 187, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+</style>
+
+{% endblock %}

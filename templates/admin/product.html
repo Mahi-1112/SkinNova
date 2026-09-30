@@ -1,0 +1,152 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Products | SkinNova Admin{% endblock %}
+
+{% block page_heading %}
+Product Management
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+
+    <div>
+        <h1>Products</h1>
+        <p>Manage the skincare products available on SkinNova.</p>
+    </div>
+
+    <a href="{{ url_for('admin.add_product') }}" class="admin-logout-btn">
+        + Add Product
+    </a>
+
+</div>
+
+
+<div class="admin-section">
+
+    {% if products %}
+
+    <div style="overflow-x: auto;">
+
+        <table style="
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+        ">
+
+            <thead>
+                <tr style="
+                    background: #f8dce9;
+                    color: #5d4e70;
+                    text-align: left;
+                ">
+
+                    <th style="padding: 15px;">ID</th>
+                    <th style="padding: 15px;">Product</th>
+                    <th style="padding: 15px;">Brand</th>
+                    <th style="padding: 15px;">Price</th>
+                    <th style="padding: 15px;">Skin Type</th>
+                    <th style="padding: 15px;">Category</th>
+                    <th style="padding: 15px;">Stock</th>
+                    <th style="padding: 15px;">Actions</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr style="border-bottom: 1px solid #ead9e3;">
+
+                    <td style="padding: 15px;">
+                        {{ product[0] }}
+                    </td>
+
+                    <td style="padding: 15px; font-weight: 600;">
+                        {{ product[1] }}
+                    </td>
+
+                    <td style="padding: 15px;">
+                        {{ product[2] }}
+                    </td>
+
+                    <td style="padding: 15px;">
+                        ${{ product[3] }}
+                    </td>
+
+                    <td style="padding: 15px;">
+                        {{ product[4] }}
+                    </td>
+
+                    <td style="padding: 15px;">
+                        {{ product[5] or "—" }}
+                    </td>
+
+                    <td style="padding: 15px;">
+                        {{ product[6] if product[6] is not none else "—" }}
+                    </td>
+
+                    <td style="padding: 15px;">
+
+                        <a
+                            href="{{ url_for('admin.edit_product', product_id=product[0]) }}"
+                            class="btn btn-primary"
+                        >
+                            Edit
+                        </a>
+
+                        <form
+                            action="{{ url_for('admin.delete_product', product_id=product[0]) }}"
+                            method="POST"
+                            style="display: inline;"
+                            onsubmit="return confirm('Are you sure you want to delete this product?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-pink"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="dashboard-card" style="text-align: center; padding: 50px;">
+
+        <h2>No Products Found</h2>
+
+        <p style="margin: 15px 0 25px;">
+            There are currently no products in the database.
+        </p>
+
+        <a
+            href="{{ url_for('admin.add_product') }}"
+            class="btn btn-primary"
+        >
+            + Add First Product
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

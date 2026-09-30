@@ -5,19 +5,17 @@ from database.db import conn
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
 
-# =========================
-# Admin Login
-# =========================
+# =========================================================
+# ADMIN LOGIN
+# =========================================================
+
 @admin_bp.route("/login", methods=["GET", "POST"])
 def login():
-
     if request.method == "POST":
-
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
 
         cursor = conn.cursor()
-
         cursor.execute(
             """
             SELECT id, username, email, password, role
@@ -31,9 +29,7 @@ def login():
         admin = cursor.fetchone()
         cursor.close()
 
-        # Check hashed password
         if admin and check_password_hash(admin[3], password):
-
             session["admin_id"] = admin[0]
             session["admin_username"] = admin[1]
             session["admin_role"] = admin[4]
@@ -48,19 +44,17 @@ def login():
     return render_template("admin/login.html")
 
 
-# =========================
-# Admin Dashboard
-# =========================
+# =========================================================
+# ADMIN DASHBOARD
+# =========================================================
+
 @admin_bp.route("/dashboard")
 def dashboard():
-
-    # Protect admin dashboard
     if session.get("admin_role") != "admin":
         return redirect(url_for("admin.login"))
 
     cursor = conn.cursor()
 
-    # Basic counts
     cursor.execute("SELECT COUNT(*) FROM users")
     total_users = cursor.fetchone()[0]
 
@@ -73,7 +67,6 @@ def dashboard():
     cursor.execute("SELECT COUNT(*) FROM wishlist")
     total_wishlist = cursor.fetchone()[0]
 
-    # Order statistics
     cursor.execute("SELECT COUNT(*) FROM orders")
     total_orders = cursor.fetchone()[0]
 
@@ -93,7 +86,6 @@ def dashboard():
     )
     delivered_orders = cursor.fetchone()[0]
 
-    # Recent orders
     cursor.execute(
         """
         SELECT o.id, u.username, o.total_amount,
@@ -121,25 +113,26 @@ def dashboard():
         recent_orders=recent_orders
     )
 
-# =========================
-# Admin Logout
-# =========================
+
+# =========================================================
+# ADMIN LOGOUT
+# =========================================================
+
 @admin_bp.route("/logout")
 def logout():
-
     session.pop("admin_id", None)
     session.pop("admin_username", None)
     session.pop("admin_role", None)
 
     return redirect(url_for("admin.login"))
 
-# =========================
-# Admin Order List
-# =========================
+
+# =========================================================
+# ORDERS
+# =========================================================
+
 @admin_bp.route("/orders")
 def orders():
-
-    # Protect admin orders page
     if session.get("admin_role") != "admin":
         return redirect(url_for("admin.login"))
 
@@ -167,20 +160,15 @@ def orders():
         "admin/orders.html",
         orders=orders
     )
-    
-# =========================
-# Admin Order Details
-# =========================
+
+
 @admin_bp.route("/orders/<int:order_id>")
 def order_detail(order_id):
-
-    # Protect admin order details page
     if session.get("admin_role") != "admin":
         return redirect(url_for("admin.login"))
 
     cursor = conn.cursor()
 
-    # Get order + customer details
     cursor.execute(
         """
         SELECT
@@ -199,12 +187,10 @@ def order_detail(order_id):
 
     order = cursor.fetchone()
 
-    # Order does not exist
     if not order:
         cursor.close()
         return "Order not found", 404
 
-    # Get products inside the order
     cursor.execute(
         """
         SELECT
@@ -227,14 +213,10 @@ def order_detail(order_id):
         order=order,
         items=items
     )
-    
-# =========================
-# Admin Update Order Status
-# =========================
+
+
 @admin_bp.route("/orders/<int:order_id>/status", methods=["POST"])
 def update_order_status(order_id):
-
-    # Protect admin route
     if session.get("admin_role") != "admin":
         return redirect(url_for("admin.login"))
 
@@ -265,8 +247,14 @@ def update_order_status(order_id):
     conn.commit()
     cursor.close()
 
-    return redirect(url_for("admin.order_detail", order_id=order_id))
+    return redirect(
+        url_for("admin.order_detail", order_id=order_id)
+    )
 
+
+# =========================================================
+# ASSESSMENTS
+# =========================================================
 
 @admin_bp.route("/assessments")
 def assessments():
@@ -277,9 +265,16 @@ def assessments():
 
     cursor.execute(
         """
-        SELECT sa.id, u.username, u.email, sa.skin_type,
-               sa.dry_score, sa.oily_score, sa.normal_score,
-               sa.combination_score, sa.created_at
+        SELECT
+            sa.id,
+            u.username,
+            u.email,
+            sa.skin_type,
+            sa.dry_score,
+            sa.oily_score,
+            sa.normal_score,
+            sa.combination_score,
+            sa.created_at
         FROM skin_assessments sa
         JOIN users u ON sa.user_id = u.id
         ORDER BY sa.created_at DESC
@@ -295,9 +290,6 @@ def assessments():
     )
 
 
-# =========================
-# Admin Assessment Details
-# =========================
 @admin_bp.route("/assessments/<int:assessment_id>")
 def assessment_detail(assessment_id):
     if session.get("admin_role") != "admin":
@@ -335,9 +327,11 @@ def assessment_detail(assessment_id):
         assessment=assessment
     )
 
-# =========================
-# Admin Allergy Management
-# =========================
+
+# =========================================================
+# ALLERGY MANAGEMENT
+# =========================================================
+
 @admin_bp.route("/allergies")
 def allergies():
     if session.get("admin_role") != "admin":
@@ -368,9 +362,6 @@ def allergies():
     )
 
 
-# =========================
-# Add Allergy
-# =========================
 @admin_bp.route("/allergies/add", methods=["POST"])
 def add_allergy():
     if session.get("admin_role") != "admin":
@@ -408,9 +399,7 @@ def add_allergy():
 
     return redirect(url_for("admin.allergies"))
 
-# =========================
-# Admin User Allergy List
-# =========================
+
 @admin_bp.route("/user-allergies")
 def user_allergies():
     if session.get("admin_role") != "admin":
@@ -441,9 +430,11 @@ def user_allergies():
         user_allergies=user_allergies
     )
 
-# =========================
-# Admin Recommendations
-# =========================
+
+# =========================================================
+# RECOMMENDATIONS
+# =========================================================
+
 @admin_bp.route("/recommendations")
 def recommendations():
     if session.get("admin_role") != "admin":
@@ -473,5 +464,262 @@ def recommendations():
         "admin/recommendations.html",
         recommendations=recommendations
     )
-    
-    
+
+
+# =========================================================
+# PRODUCTS MANAGEMENT
+# =========================================================
+
+@admin_bp.route("/products")
+def products():
+    if session.get("admin_role") != "admin":
+        return redirect(url_for("admin.login"))
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            name,
+            brand,
+            price,
+            skin_type,
+            category,
+            stock,
+            image
+        FROM products
+        ORDER BY id DESC
+        """
+    )
+
+    products = cursor.fetchall()
+    cursor.close()
+
+    return render_template(
+        "admin/product.html",
+        products=products
+    )
+
+
+@admin_bp.route("/products/add", methods=["GET", "POST"])
+def add_product():
+    if session.get("admin_role") != "admin":
+        return redirect(url_for("admin.login"))
+
+    if request.method == "POST":
+        name = request.form.get("name")
+        brand = request.form.get("brand")
+        price = request.form.get("price")
+        skin_type = request.form.get("skin_type")
+        description = request.form.get("description")
+        category = request.form.get("category")
+        ingredients = request.form.get("ingredients")
+        image = request.form.get("image")
+        stock = request.form.get("stock")
+
+        cursor = conn.cursor()
+
+        cursor.execute(
+            """
+            INSERT INTO products
+            (
+                name,
+                brand,
+                price,
+                skin_type,
+                description,
+                category,
+                ingredients,
+                image,
+                stock
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """,
+            (
+                name,
+                brand,
+                price,
+                skin_type,
+                description,
+                category,
+                ingredients,
+                image,
+                stock
+            )
+        )
+
+        conn.commit()
+        cursor.close()
+
+        return redirect(url_for("admin.products"))
+
+    return render_template("admin/product_form.html")
+
+
+@admin_bp.route("/products/edit/<int:product_id>", methods=["GET", "POST"])
+def edit_product(product_id):
+    if session.get("admin_role") != "admin":
+        return redirect(url_for("admin.login"))
+
+    cursor = conn.cursor()
+
+    if request.method == "POST":
+        name = request.form.get("name")
+        brand = request.form.get("brand")
+        price = request.form.get("price")
+        skin_type = request.form.get("skin_type")
+        description = request.form.get("description")
+        category = request.form.get("category")
+        ingredients = request.form.get("ingredients")
+        image = request.form.get("image")
+        stock = request.form.get("stock")
+
+        cursor.execute(
+            """
+            UPDATE products
+            SET
+                name = %s,
+                brand = %s,
+                price = %s,
+                skin_type = %s,
+                description = %s,
+                category = %s,
+                ingredients = %s,
+                image = %s,
+                stock = %s
+            WHERE id = %s
+            """,
+            (
+                name,
+                brand,
+                price,
+                skin_type,
+                description,
+                category,
+                ingredients,
+                image,
+                stock,
+                product_id
+            )
+        )
+
+        conn.commit()
+        cursor.close()
+
+        return redirect(url_for("admin.products"))
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            name,
+            brand,
+            price,
+            skin_type,
+            description,
+            category,
+            ingredients,
+            image,
+            stock
+        FROM products
+        WHERE id = %s
+        """,
+        (product_id,)
+    )
+
+    product = cursor.fetchone()
+    cursor.close()
+
+    if not product:
+        return "Product not found", 404
+
+    return render_template(
+        "admin/product_form.html",
+        product=product
+    )
+
+
+@admin_bp.route("/products/delete/<int:product_id>", methods=["POST"])
+def delete_product(product_id):
+    if session.get("admin_role") != "admin":
+        return redirect(url_for("admin.login"))
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        DELETE FROM products
+        WHERE id = %s
+        """,
+        (product_id,)
+    )
+
+    conn.commit()
+    cursor.close()
+
+    return redirect(url_for("admin.products"))
+
+
+# =========================================================
+# USERS MANAGEMENT
+# =========================================================
+
+@admin_bp.route("/users")
+def users():
+    if session.get("admin_role") != "admin":
+        return redirect(url_for("admin.login"))
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            username,
+            email,
+            role
+        FROM users
+        ORDER BY id DESC
+        """
+    )
+
+    users = cursor.fetchall()
+    cursor.close()
+
+    return render_template(
+        "admin/users.html",
+        users=users
+    )
+
+
+@admin_bp.route("/users/<int:user_id>")
+def user_detail(user_id):
+    if session.get("admin_role") != "admin":
+        return redirect(url_for("admin.login"))
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            username,
+            email,
+            role
+        FROM users
+        WHERE id = %s
+        """,
+        (user_id,)
+    )
+
+    user = cursor.fetchone()
+    cursor.close()
+
+    if not user:
+        return "User not found", 404
+
+    return render_template(
+        "admin/user_detail.html",
+        user=user
+    )
