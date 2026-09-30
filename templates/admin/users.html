@@ -1,0 +1,76 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Users | SkinNova{% endblock %}
+
+{% block page_heading %}
+Users
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+    <div>
+        <h1>Users</h1>
+        <p>View registered SkinNova users.</p>
+    </div>
+</div>
+
+<div class="admin-section">
+
+    <div class="dashboard-card">
+
+        <div class="table-responsive">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+                        <td>{{ user[0] }}</td>
+                        <td>{{ user[1] }}</td>
+                        <td>{{ user[2] }}</td>
+                        <td>{{ user[3] }}</td>
+
+                        <td>
+                            <a
+                                href="{{ url_for('admin.user_detail', user_id=user[0]) }}"
+                                class="btn btn-primary"
+                            >
+                                View
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" style="text-align:center;">
+                            No users found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

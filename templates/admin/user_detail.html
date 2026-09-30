@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+
+{% block title %}User Details | SkinNova{% endblock %}
+
+{% block page_heading %}
+User Details
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+
+    <div>
+        <h1>User Details</h1>
+        <p>View information about this SkinNova user.</p>
+    </div>
+
+    <a
+        href="{{ url_for('admin.users') }}"
+        class="btn btn-primary"
+    >
+        ← Back to Users
+    </a>
+
+</div>
+
+
+<div class="dashboard-card">
+
+    <h2>{{ user[1] }}</h2>
+
+    <div style="margin-top: 25px;">
+
+        <p>
+            <strong>User ID:</strong>
+            {{ user[0] }}
+        </p>
+
+        <p>
+            <strong>Username:</strong>
+            {{ user[1] }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ user[2] }}
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            {{ user[3] }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
