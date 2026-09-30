@@ -400,33 +400,49 @@ def add_allergy():
     return redirect(url_for("admin.allergies"))
 
 
-@admin_bp.route("/user-allergies")
-def user_allergies():
+@admin_bp.route("/users/<int:user_id>/allergies")
+def user_allergies(user_id):
     if session.get("admin_role") != "admin":
         return redirect(url_for("admin.login"))
 
     cursor = conn.cursor()
 
+    # Get user information
     cursor.execute(
         """
-        SELECT
-            u.username,
-            u.email,
-            a.name
+        SELECT id, username, email, role
+        FROM users
+        WHERE id = %s
+        """,
+        (user_id,)
+    )
+
+    user = cursor.fetchone()
+
+    if not user:
+        cursor.close()
+        return redirect(url_for("admin.users"))
+
+    # Get only this user's allergies
+    cursor.execute(
+        """
+        SELECT a.name
         FROM user_allergies ua
-        JOIN users u
-            ON ua.user_id = u.id
         JOIN allergies a
             ON ua.allergy_id = a.id
-        ORDER BY u.username, a.name
-        """
+        WHERE ua.user_id = %s
+        ORDER BY a.name
+        """,
+        (user_id,)
     )
 
     user_allergies = cursor.fetchall()
+
     cursor.close()
 
     return render_template(
         "admin/user_allergies.html",
+        user=user,
         user_allergies=user_allergies
     )
 
