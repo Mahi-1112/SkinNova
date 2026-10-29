@@ -15,22 +15,23 @@ def cart():
 
     # Get cart items with product information
     cursor.execute(
-        """
-        SELECT
-            cart.id,
-            products.name,
-            products.brand,
-            products.price,
-            cart.quantity,
-            products.id
-        FROM cart
-        JOIN products
-            ON cart.product_id = products.id
-        WHERE cart.user_id = %s
-        ORDER BY cart.id DESC
-        """,
-        (user_id,)
-    )
+    """
+    SELECT
+        cart.id,
+        products.name,
+        products.brand,
+        products.price,
+        cart.quantity,
+        products.id,
+        products.image
+    FROM cart
+    JOIN products
+        ON cart.product_id = products.id
+    WHERE cart.user_id = %s
+    ORDER BY cart.id DESC
+    """,
+    (user_id,)
+)
 
     cart_items = cursor.fetchall()
 

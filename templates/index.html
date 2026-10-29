@@ -80,78 +80,6 @@
     </div>
 </section>
 
-
-<!-- =========================
-     FEATURES
-========================= -->
-
-<section class="features" id="features">
-
-    <span class="eyebrow">Why SkinNova</span>
-
-    <h2>Skincare Made Simpler</h2>
-
-    <p class="section-text">
-        Everything you need to understand your skin,
-        discover suitable products, and build a better
-        skincare routine.
-    </p>
-
-
-    <div class="features-container">
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                ♡
-            </div>
-
-            <h3>Personalized Assessment</h3>
-
-            <p>
-                Answer a few simple questions to understand
-                your skin type and skincare needs.
-            </p>
-
-        </div>
-
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                ✦
-            </div>
-
-            <h3>Suitable Products</h3>
-
-            <p>
-                Discover skincare products that match
-                your skin type and preferences.
-            </p>
-
-        </div>
-
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                ✓
-            </div>
-
-            <h3>Simple Skincare</h3>
-
-            <p>
-                Get clear information that makes building
-                your skincare routine easier.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
 <!-- =========================
      FEATURED PRODUCTS
 ========================= -->
@@ -163,76 +91,62 @@
     <h2>Featured Products</h2>
 
     <p class="section-text">
-        Explore some of the skincare products available
-        on SkinNova.
+        Explore some of the skincare products available on SkinNova.
     </p>
 
+    <div class="featured-products-container">
 
-   <div class="featured-products-container">
+        {% for product in featured_products %}
 
-    {% for product in featured_products %}
+        <div class="featured-product-card">
 
-    <div class="featured-product-card">
+            <!-- Product Image -->
+            <div class="featured-product-image">
+                {% if product[8] %}
+                <img
+                    src="{{ url_for('static', filename='images/products/' ~ product[8]) }}"
+                    alt="{{ product[1] }}"
+                    onerror="this.style.display='none';"
+                >
+                {% else %}
+                <i class="bi bi-droplet"></i>
+                {% endif %}
+            </div>
 
-        <div class="featured-product-info">
+            <!-- Product Information -->
+            <div class="featured-product-info">
 
-            <h3>{{ product[1] }}</h3>
+                <h3>{{ product[1] }}</h3>
 
-            <p class="featured-brand">
-                {{ product[2] }}
-            </p>
+                <p class="featured-brand">
+                    {{ product[2] }}
+                </p>
 
-            <p class="featured-price">
-                ₹{{ product[3] }}
-            </p>
+                <p class="featured-price">
+                    ₹{{ "%.2f"|format(product[3]) }}
+                </p>
 
-            <p>
-                {{ product[5] }}
-            </p>
+                <p>{{ product[5] }}</p>
+
+            </div>
+
+            <a
+                href="{{ url_for('products.product_detail', product_id=product[0]) }}"
+                class="btn-secondary"
+            >
+                View Details
+            </a>
 
         </div>
 
-       {% for product in featured_products %}
-
-<div class="featured-product-card">
-
-    <div class="featured-product-info">
-
-        <h3>{{ product[1] }}</h3>
-
-        <p class="featured-brand">
-            {{ product[2] }}
-        </p>
-
-        <p class="featured-price">
-            ₹{{ product[3] }}
-        </p>
-
-        <p>
-            {{ product[5] }}
-        </p>
+        {% endfor %}
 
     </div>
-
-    <a href="{{ url_for('products.products') }}" class="btn-secondary">
-        View Products
-    </a>
-
-</div>
-
-{% endfor %}
-
-    </div>
-
-    {% endfor %}
-
-</div>
-
 
     <div class="view-more-container">
-
-        <a href="{{ url_for('products.products') }}" class="btn-secondary">Explore Products</a>
-
+        <a href="{{ url_for('products.products') }}" class="btn-secondary">
+            Explore Products
+        </a>
     </div>
 
 </section>

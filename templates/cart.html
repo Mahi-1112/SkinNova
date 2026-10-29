@@ -53,11 +53,21 @@
 
                 <!-- PRODUCT ICON -->
 
-                <div class="cart-item-image">
+                <!-- PRODUCT IMAGE -->
 
-                    <i class="bi bi-droplet"></i>
+<div class="cart-item-image">
 
-                </div>
+    {% if item[6] %}
+        <img
+            src="{{ url_for('static', filename='images/products/' ~ item[6]) }}"
+            alt="{{ item[1] }}"
+            onerror="this.style.display='none';"
+        >
+    {% else %}
+        <i class="bi bi-droplet"></i>
+    {% endif %}
+
+</div>
 
 
                 <!-- PRODUCT INFORMATION -->

@@ -27,7 +27,11 @@ def product_detail(product_id):
             brand,
             price,
             skin_type,
-            description
+            description,
+            category,
+            ingredients,
+            image,
+            stock
         FROM products
         WHERE id = %s
         """,

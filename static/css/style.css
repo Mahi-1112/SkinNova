@@ -225,3 +225,92 @@ body {
     }
 
 }
+/* Featured Product Images */
+.featured-product-image {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f9e8ee;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.featured-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.featured-product-image i {
+    font-size: 3rem;
+    color: #d97a9a;
+}
+/* Fix shopping cart item layout */
+.cart-item {
+    display: grid;
+    grid-template-columns: 130px minmax(180px, 1fr) auto auto;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    display: block;
+}
+
+.cart-item-details {
+    min-width: 0;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cart-item-total {
+    min-width: 100px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cart-item-total h3,
+.cart-item-total p {
+    margin: 5px 0;
+}
+
+/* Keep the cart and summary side by side */
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+    .cart-item-actions {
+        justify-content: flex-start;
+    }
+
+    .cart-item-total {
+        text-align: left;
+    }
+}

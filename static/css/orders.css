@@ -1,23 +1,29 @@
+
 /* ================================
    SkinNova - My Orders Page
    ================================ */
 
 .orders-page {
     min-height: 80vh;
-    padding: 50px 0;
+    padding: 100px 0 50px;
     background: #fff9fb;
+    position: relative;
+    box-sizing: border-box;
 }
 
 /* Page Header */
 .orders-header {
-    margin-bottom: 35px;
+    position: relative;
+    margin: 0 0 35px;
+    padding: 0;
 }
 
 .orders-header h1 {
     font-size: 2.2rem;
     font-weight: 600;
     color: #222;
-    margin-bottom: 8px;
+    margin: 0 0 8px;
+    line-height: 1.3;
 }
 
 .orders-header h1 i {
@@ -29,26 +35,27 @@
     color: #777;
     font-size: 1rem;
     margin: 0;
+    line-height: 1.5;
 }
 
-/* Orders Container */
+/* Orders List */
 .orders-list {
     width: 100%;
 }
 
 /* Order Card */
 .order-card {
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #f0dce3;
     border-radius: 16px;
     padding: 25px 28px;
     margin-bottom: 20px;
     box-shadow: 0 5px 18px rgba(180, 90, 120, 0.08);
-    transition: all 0.25s ease;
+    transition: box-shadow 0.25s ease;
+    box-sizing: border-box;
 }
 
 .order-card:hover {
-    transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(180, 90, 120, 0.14);
 }
 
@@ -60,7 +67,6 @@
     align-items: center;
 }
 
-/* Individual Information */
 .order-info-item {
     min-width: 0;
 }
@@ -80,6 +86,7 @@
     font-size: 1rem;
     font-weight: 500;
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 /* Order ID */
@@ -89,14 +96,15 @@
     font-weight: 600 !important;
 }
 
-/* Total */
+/* Order Total */
 .order-total {
     font-size: 1.15rem !important;
     font-weight: 700 !important;
     color: #222 !important;
+    white-space: nowrap;
 }
 
-/* Status */
+/* Order Status */
 .order-status {
     display: inline-flex;
     align-items: center;
@@ -133,39 +141,36 @@
     border: 0;
     border-top: 1px solid #f1e4e8;
     margin: 22px 0 18px;
+    opacity: 1;
 }
 
-/* Bottom Section */
+/* Order Footer */
 .order-footer {
     display: flex;
     justify-content: flex-end;
     align-items: center;
 }
 
-/* View Details Button */
+/* View Order Details Button */
 .view-order-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
-
     padding: 9px 17px;
-
     border: 1px solid #c85c7c;
     border-radius: 8px;
-
     color: #b94f72;
     background: #fff;
-
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
-
-    transition: all 0.25s ease;
+    transition: background 0.25s ease, color 0.25s ease;
 }
 
 .view-order-btn:hover {
     background: #c85c7c;
-    color: white;
+    color: #fff;
     border-color: #c85c7c;
 }
 
@@ -173,10 +178,10 @@
     font-size: 1rem;
 }
 
-/* No Orders */
+/* Empty Orders State */
 .no-orders {
     text-align: center;
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #f0dce3;
     border-radius: 16px;
     padding: 70px 20px;
@@ -200,28 +205,24 @@
     margin-bottom: 25px;
 }
 
-/* Shopping Button */
+/* Start Shopping Button */
 .shop-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
-
     background: #c85c7c;
-    color: white;
-
+    color: #fff;
     padding: 10px 20px;
     border-radius: 8px;
-
     text-decoration: none;
     font-weight: 500;
-
-    transition: all 0.25s ease;
+    transition: background 0.25s ease;
 }
 
 .shop-btn:hover {
     background: #b94f72;
-    color: white;
-    transform: translateY(-1px);
+    color: #fff;
 }
 
 /* ================================
@@ -229,9 +230,8 @@
    ================================ */
 
 @media (max-width: 768px) {
-
     .orders-page {
-        padding: 35px 15px;
+        padding: 90px 15px 35px;
     }
 
     .orders-header h1 {
@@ -246,7 +246,6 @@
         grid-template-columns: 1fr 1fr;
         gap: 20px;
     }
-
 }
 
 /* ================================
@@ -254,18 +253,25 @@
    ================================ */
 
 @media (max-width: 576px) {
-
     .orders-page {
-        padding: 30px 12px;
+        padding: 85px 12px 30px;
     }
 
     .orders-header h1 {
         font-size: 1.7rem;
     }
 
+    .orders-header p {
+        font-size: 0.95rem;
+    }
+
     .order-info {
         grid-template-columns: 1fr;
         gap: 16px;
+    }
+
+    .order-card {
+        padding: 18px;
     }
 
     .order-footer {
@@ -274,7 +280,6 @@
 
     .view-order-btn {
         width: 100%;
-        justify-content: center;
     }
 
     .no-orders {

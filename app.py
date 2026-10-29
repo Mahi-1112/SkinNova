@@ -31,7 +31,23 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 @app.route("/")
 def home():
-    cursor.execute("SELECT * FROM products LIMIT 4")
+    cursor.execute("""
+        SELECT
+            id,
+            name,
+            brand,
+            price,
+            skin_type,
+            description,
+            category,
+            ingredients,
+            image,
+            stock
+        FROM products
+        ORDER BY id
+        LIMIT 4
+    """)
+
     featured_products = cursor.fetchall()
 
     return render_template(
