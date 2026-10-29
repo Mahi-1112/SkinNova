@@ -1,0 +1,152 @@
+
+/* Order confirmation page */
+.order-confirmation-page {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 75vh;
+    padding: 60px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff9fb;
+}
+
+.confirmation-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 48px 44px;
+    background: #ffffff;
+    border: 1px solid #f4e6eb;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(100, 45, 65, 0.09);
+    text-align: center;
+}
+
+.confirmation-icon {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #198754;
+    color: #ffffff;
+    font-size: 48px;
+}
+
+.confirmation-card h1 {
+    margin: 0 0 18px;
+    color: #25212a;
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 750;
+    line-height: 1.2;
+    overflow-wrap: normal;
+}
+
+.confirmation-message {
+    max-width: 390px;
+    margin: 0 auto 28px;
+    color: #6b6570;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.confirmation-order-id {
+    margin-bottom: 26px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: #fff4f7;
+    border: 1px solid #f7e1e8;
+    border-radius: 12px;
+}
+
+.confirmation-order-id span {
+    color: #716671;
+    font-size: 14px;
+}
+
+.confirmation-order-id strong {
+    color: #d86e91;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.confirmation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.confirmation-actions a {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.continue-shopping-btn {
+    background: #d96f94;
+    color: #ffffff;
+    border: 1px solid #d96f94;
+}
+
+.continue-shopping-btn:hover {
+    background: #c85c82;
+    border-color: #c85c82;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.back-home-btn {
+    background: #ffffff;
+    color: #655965;
+    border: 1px solid #dcd1d8;
+}
+
+.back-home-btn:hover {
+    background: #fff4f7;
+    color: #b94e76;
+    border-color: #dca0b5;
+}
+
+@media (max-width: 600px) {
+    .order-confirmation-page {
+        min-height: 70vh;
+        padding: 35px 16px;
+    }
+
+    .confirmation-card {
+        max-width: 100%;
+        padding: 34px 22px;
+        border-radius: 16px;
+    }
+
+    .confirmation-icon {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 22px;
+        font-size: 40px;
+    }
+
+    .confirmation-card h1 {
+        font-size: 29px;
+    }
+
+    .confirmation-message {
+        font-size: 15px;
+    }
+}
