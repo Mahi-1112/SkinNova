@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Products | SkinNova{% endblock %}
@@ -5,6 +6,7 @@
 {% block extra_head %}
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
 <style>
     .product-thumb {
         height: 230px;
@@ -19,6 +21,11 @@
         height: 100%;
         object-fit: contain;
         padding: 12px;
+    }
+
+    /* Keep hidden products out of the layout */
+    .product-item.filter-hidden {
+        display: none !important;
     }
 </style>
 {% endblock %}
@@ -40,7 +47,6 @@
         </p>
     </section>
 
-
     <div class="container">
 
         <!-- SEARCH -->
@@ -53,61 +59,92 @@
                     id="productSearch"
                 >
 
-                <button class="btn btn-search" type="button">
+                <button
+                    class="btn btn-search"
+                    type="button"
+                    id="productSearchButton"
+                    aria-label="Search products"
+                >
                     <i class="bi bi-search"></i>
                 </button>
             </div>
         </div>
 
-
-        <!-- CATEGORY BUTTONS -->
+        <!-- CATEGORY FILTERS -->
         <div class="category-row">
 
-            <button type="button" class="category-btn active">
+            <button
+                type="button"
+                class="category-btn active"
+                data-category="all"
+                aria-pressed="true"
+            >
                 All
             </button>
 
-            <button type="button" class="category-btn">
+            <button
+                type="button"
+                class="category-btn"
+                data-category="Cleanser"
+                aria-pressed="false"
+            >
                 Cleanser
             </button>
 
-            <button type="button" class="category-btn">
+            <button
+                type="button"
+                class="category-btn"
+                data-category="Serum"
+                aria-pressed="false"
+            >
                 Serum
             </button>
 
-            <button type="button" class="category-btn">
+            <button
+                type="button"
+                class="category-btn"
+                data-category="Moisturizer"
+                aria-pressed="false"
+            >
                 Moisturizer
             </button>
 
-            <button type="button" class="category-btn">
+            <button
+                type="button"
+                class="category-btn"
+                data-category="Sunscreen"
+                aria-pressed="false"
+            >
                 Sunscreen
             </button>
 
         </div>
-
 
         <!-- PRODUCTS -->
         <div class="row g-4" id="productsContainer">
 
             {% for product in products %}
 
-            <div class="col-12 col-sm-6 col-lg-3 product-item">
+            <div
+                class="col-12 col-sm-6 col-lg-3 product-item"
+                data-category="{{ product[6] | default('', true) | trim }}"
+            >
 
                 <div class="product-card">
 
-                    <!-- PRODUCT ICON -->
                     <!-- PRODUCT IMAGE -->
-<div class="product-thumb">
-    {% if product[8] %}
-        <img
-            src="{{ url_for('static', filename='images/products/' ~ product[8]) }}"
-            alt="{{ product[1] }}"
-            class="product-image"
-        >
-    {% else %}
-        <i class="bi bi-bag-heart"></i>
-    {% endif %}
-</div>
+                    <div class="product-thumb">
+                        {% if product[8] and product[8] != 'None' %}
+                            <img
+                                src="{{ url_for('static', filename='images/products/' ~ product[8]) }}"
+                                alt="{{ product[1] }}"
+                                class="product-image"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <i class="bi bi-bag-heart"></i>
+                        {% endif %}
+                    </div>
 
                     <!-- PRODUCT BODY -->
                     <div class="product-body">
@@ -117,39 +154,34 @@
                             {{ product[2] }}
                         </div>
 
-
                         <!-- PRODUCT NAME -->
                         <div class="product-name">
                             {{ product[1] }}
                         </div>
-
 
                         <!-- SKIN TYPE -->
                         <span class="product-badge">
                             {{ product[4] }}
                         </span>
 
-
                         <!-- DESCRIPTION -->
                         <p>
                             {{ product[5] }}
                         </p>
-
 
                         <!-- PRICE -->
                         <div class="product-price">
                             ₹{{ "%.2f"|format(product[3]) }}
                         </div>
 
-
                         <!-- VIEW DETAILS -->
                         <a
-                            href="{{ url_for('products.product_detail', product_id=product[0]) }}"                            class="btn btn-outline-primary"
+                            href="{{ url_for('products.product_detail', product_id=product[0]) }}"
+                            class="btn btn-outline-primary"
                         >
                             <i class="bi bi-eye"></i>
                             View Details
                         </a>
-
 
                         <!-- ADD TO CART -->
                         <form
@@ -157,7 +189,6 @@
                             method="POST"
                             class="mt-2"
                         >
-
                             <button
                                 type="submit"
                                 class="btn btn-primary w-100"
@@ -165,9 +196,7 @@
                                 <i class="bi bi-cart-plus"></i>
                                 Add to Cart
                             </button>
-
                         </form>
-
 
                         <!-- WISHLIST -->
                         <a
@@ -187,14 +216,9 @@
             {% else %}
 
             <!-- NO PRODUCTS -->
-            <div class="col-12">
-
+            <div class="col-12" id="noProductsMessage">
                 <div class="text-center py-5">
-
-                    <i
-                        class="bi bi-bag-x"
-                        style="font-size: 60px;"
-                    ></i>
+                    <i class="bi bi-bag-x" style="font-size: 60px;"></i>
 
                     <h3 class="mt-3">
                         No products available
@@ -203,12 +227,20 @@
                     <p>
                         Products will appear here once they are added to the database.
                     </p>
-
                 </div>
-
             </div>
 
             {% endfor %}
+
+            <!-- NO FILTER RESULTS -->
+            <div class="col-12 text-center py-5" id="noFilterResults" style="display: none;">
+                <i class="bi bi-search" style="font-size: 42px;"></i>
+                <h4 class="mt-3">No matching products found</h4>
+                <p>Try another category or search term.</p>
+                <button type="button" class="btn btn-outline-primary" id="clearProductFilters">
+                    Clear Filters
+                </button>
+            </div>
 
         </div>
 
@@ -216,43 +248,113 @@
 
 </div>
 
-
-<!-- SEARCH SCRIPT -->
+<!-- SEARCH AND CATEGORY FILTER SCRIPT -->
 <script>
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const searchInput = document.getElementById("productSearch");
-
+    const searchButton = document.getElementById("productSearchButton");
+    const categoryButtons = document.querySelectorAll(".category-btn");
     const productItems = document.querySelectorAll(".product-item");
+    const noResults = document.getElementById("noFilterResults");
+    const clearButton = document.getElementById("clearProductFilters");
 
+    let selectedCategory = "all";
 
-    searchInput.addEventListener("input", function () {
+    function filterProducts() {
 
-        const searchText = this.value.toLowerCase().trim();
-
+        const searchText = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
 
         productItems.forEach(function (item) {
 
+            const itemCategory = (
+                item.dataset.category || ""
+            ).trim().toLowerCase();
+
             const productText = item.innerText.toLowerCase();
 
+            const matchesCategory =
+                selectedCategory === "all" ||
+                itemCategory === selectedCategory.toLowerCase();
 
-            if (productText.includes(searchText)) {
+            const matchesSearch =
+                productText.includes(searchText);
 
-                item.style.display = "";
+            const shouldShow = matchesCategory && matchesSearch;
 
-            } else {
+            item.classList.toggle("filter-hidden", !shouldShow);
 
-                item.style.display = "none";
-
+            if (shouldShow) {
+                visibleCount++;
             }
+
+        });
+
+        if (noResults) {
+            noResults.style.display =
+                productItems.length > 0 && visibleCount === 0
+                    ? "block"
+                    : "none";
+        }
+    }
+
+    // CATEGORY BUTTONS
+    categoryButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            selectedCategory = button.dataset.category || "all";
+
+            categoryButtons.forEach(function (otherButton) {
+
+                const isActive = otherButton === button;
+
+                otherButton.classList.toggle("active", isActive);
+                otherButton.setAttribute(
+                    "aria-pressed",
+                    String(isActive)
+                );
+
+            });
+
+            filterProducts();
 
         });
 
     });
 
-});
+    // LIVE SEARCH
+    searchInput.addEventListener("input", filterProducts);
 
+    // SEARCH BUTTON
+    searchButton.addEventListener("click", filterProducts);
+
+    // CLEAR SEARCH AND CATEGORY FILTERS
+    if (clearButton) {
+        clearButton.addEventListener("click", function () {
+
+            searchInput.value = "";
+            selectedCategory = "all";
+
+            categoryButtons.forEach(function (button) {
+
+                const isAll = button.dataset.category === "all";
+
+                button.classList.toggle("active", isAll);
+                button.setAttribute("aria-pressed", String(isAll));
+
+            });
+
+            filterProducts();
+
+        });
+    }
+
+    // INITIAL DISPLAY
+    filterProducts();
+
+});
 </script>
 
 {% endblock %}
