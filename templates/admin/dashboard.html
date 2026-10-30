@@ -268,11 +268,22 @@ Admin Dashboard
                     View products organized by skin type.
                 </p>
             </div>
-
         </a>
+<!-- Coupons -->
+<a href="{{ url_for('admin.coupons') }}" class="management-card">
 
+    <div class="management-icon">
+        🎟️
     </div>
 
-</div>
+    <div>
+        <h3>Coupons</h3>
+        <p>
+            Create, edit and manage promotional discount codes.
+        </p>
+    </div>
 
+</a>
+    </div>
+</div>
 {% endblock %}

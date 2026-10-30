@@ -70,8 +70,8 @@ def oily():
 @app.route("/combination")
 def combination():
     return render_template("combination.html")
-    
-    
+
+
 
 
 @app.route("/about")
@@ -86,7 +86,7 @@ def contact():
 def skintypes():
     return render_template("skintypes.html")
 
-#testconection to database 
+#testconection to database
 @app.route("/testdb")
 def testdb():
     cursor.execute("SELECT * FROM products")

@@ -739,3 +739,360 @@ def user_detail(user_id):
         "admin/user_detail.html",
         user=user
     )
+# =========================================================
+# COUPON MANAGEMENT
+# =========================================================
+
+from decimal import Decimal, InvalidOperation
+from datetime import datetime, time
+
+
+def admin_coupon_access():
+    return session.get("admin_role") == "admin"
+
+
+def get_coupon_form_data():
+
+    code = request.form.get("code", "").strip().upper()
+    discount_type = request.form.get("discount_type", "").strip()
+    discount_value = request.form.get("discount_value", "").strip()
+    minimum_order = request.form.get("minimum_order", "0").strip()
+    max_discount = request.form.get("max_discount", "").strip()
+    expiry_date = request.form.get("expiry_date", "").strip()
+
+    first_order_only = request.form.get("first_order_only") == "on"
+    is_active = request.form.get("is_active") == "on"
+
+    if not code:
+        raise ValueError("Coupon code is required.")
+
+    if not code.replace("_", "").isalnum():
+        raise ValueError("Use only letters, numbers and underscores in coupon codes.")
+
+    if discount_type not in ["percentage", "fixed"]:
+        raise ValueError("Select a valid discount type.")
+
+    try:
+        discount_value = Decimal(discount_value)
+        minimum_order = Decimal(minimum_order)
+
+        if max_discount:
+            max_discount = Decimal(max_discount)
+        else:
+            max_discount = None
+
+    except InvalidOperation:
+        raise ValueError("Enter valid numeric discount and order amounts.")
+
+    if discount_value <= 0:
+        raise ValueError("Discount value must be greater than zero.")
+
+    if minimum_order < 0:
+        raise ValueError("Minimum order cannot be negative.")
+
+    if max_discount is not None and max_discount <= 0:
+        raise ValueError("Maximum discount must be greater than zero.")
+
+    if discount_type == "percentage" and discount_value > 100:
+        raise ValueError("Percentage discount cannot exceed 100%.")
+
+    if discount_type == "fixed" and max_discount is not None:
+        raise ValueError("Maximum discount is only applicable to percentage coupons.")
+
+    if discount_type == "fixed":
+        max_discount = None
+
+    if expiry_date:
+        try:
+            expiry_date = datetime.fromisoformat(expiry_date)
+
+            # If the browser submits a date without a time,
+            # make the coupon valid until the end of that day.
+            if expiry_date.time() == time.min:
+                expiry_date = expiry_date.replace(
+                    hour=23,
+                    minute=59,
+                    second=59
+                )
+
+        except ValueError:
+            raise ValueError("Enter a valid expiry date.")
+
+    else:
+        expiry_date = None
+
+    return (
+        code,
+        discount_type,
+        discount_value,
+        minimum_order,
+        max_discount,
+        expiry_date,
+        first_order_only,
+        is_active
+    )
+
+
+def render_coupon_page(editing_coupon=None, message=None, message_type="error"):
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            code,
+            discount_type,
+            discount_value,
+            minimum_order,
+            max_discount,
+            expiry_date,
+            first_order_only,
+            is_active
+        FROM coupons
+        ORDER BY id DESC
+        """
+    )
+
+    coupons = cursor.fetchall()
+    cursor.close()
+
+    return render_template(
+        "admin/coupons.html",
+        coupons=coupons,
+        editing_coupon=editing_coupon,
+        message=message,
+        message_type=message_type
+    )
+
+
+# ---------------------------------------------------------
+# VIEW COUPONS AND CREATE COUPON
+# ---------------------------------------------------------
+
+@admin_bp.route("/coupons", methods=["GET", "POST"])
+def coupons():
+
+    if not admin_coupon_access():
+        return redirect(url_for("admin.login"))
+
+    if request.method == "POST":
+
+        cursor = conn.cursor()
+
+        try:
+            data = get_coupon_form_data()
+
+            cursor.execute(
+                "SELECT id FROM coupons WHERE UPPER(code) = %s",
+                (data[0],)
+            )
+
+            if cursor.fetchone():
+                cursor.close()
+                return render_coupon_page(
+                    message="A coupon with this code already exists."
+                )
+
+            cursor.execute(
+                """
+                INSERT INTO coupons (
+                    code,
+                    discount_type,
+                    discount_value,
+                    minimum_order,
+                    max_discount,
+                    expiry_date,
+                    first_order_only,
+                    is_active
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                """,
+                data
+            )
+
+            conn.commit()
+            cursor.close()
+
+            return render_coupon_page(
+                message="Coupon created successfully!",
+                message_type="success"
+            )
+
+        except ValueError as e:
+            conn.rollback()
+            cursor.close()
+
+            return render_coupon_page(
+                message=str(e)
+            )
+
+        except Exception as e:
+            conn.rollback()
+            cursor.close()
+
+            print("Coupon creation error:", e)
+
+            return render_coupon_page(
+                message="Something went wrong while creating the coupon."
+            )
+
+    return render_coupon_page()
+
+
+# ---------------------------------------------------------
+# EDIT COUPON
+# ---------------------------------------------------------
+
+@admin_bp.route("/coupons/edit/<int:coupon_id>", methods=["GET", "POST"])
+def edit_coupon(coupon_id):
+
+    if not admin_coupon_access():
+        return redirect(url_for("admin.login"))
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT
+            id,
+            code,
+            discount_type,
+            discount_value,
+            minimum_order,
+            max_discount,
+            expiry_date,
+            first_order_only,
+            is_active
+        FROM coupons
+        WHERE id = %s
+        """,
+        (coupon_id,)
+    )
+
+    editing_coupon = cursor.fetchone()
+    cursor.close()
+
+    if not editing_coupon:
+        return "Coupon not found.", 404
+
+    if request.method == "POST":
+
+        cursor = conn.cursor()
+
+        try:
+            data = get_coupon_form_data()
+
+            cursor.execute(
+                """
+                SELECT id
+                FROM coupons
+                WHERE UPPER(code) = %s AND id != %s
+                """,
+                (data[0], coupon_id)
+            )
+
+            if cursor.fetchone():
+                cursor.close()
+
+                return render_coupon_page(
+                    editing_coupon=editing_coupon,
+                    message="Another coupon already uses this code."
+                )
+
+            cursor.execute(
+                """
+                UPDATE coupons
+                SET
+                    code = %s,
+                    discount_type = %s,
+                    discount_value = %s,
+                    minimum_order = %s,
+                    max_discount = %s,
+                    expiry_date = %s,
+                    first_order_only = %s,
+                    is_active = %s
+                WHERE id = %s
+                """,
+                data + (coupon_id,)
+            )
+
+            conn.commit()
+            cursor.close()
+
+            return redirect(url_for("admin.coupons"))
+
+        except ValueError as e:
+            conn.rollback()
+            cursor.close()
+
+            return render_coupon_page(
+                editing_coupon=editing_coupon,
+                message=str(e)
+            )
+
+        except Exception as e:
+            conn.rollback()
+            cursor.close()
+
+            print("Coupon update error:", e)
+
+            return render_coupon_page(
+                editing_coupon=editing_coupon,
+                message="Something went wrong while updating the coupon."
+            )
+
+    return render_coupon_page(editing_coupon=editing_coupon)
+
+
+# ---------------------------------------------------------
+# ACTIVATE / DEACTIVATE COUPON
+# ---------------------------------------------------------
+
+@admin_bp.route("/coupons/toggle/<int:coupon_id>", methods=["POST"])
+def toggle_coupon(coupon_id):
+
+    if not admin_coupon_access():
+        return redirect(url_for("admin.login"))
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        UPDATE coupons
+        SET is_active = NOT is_active
+        WHERE id = %s
+        """,
+        (coupon_id,)
+    )
+
+    conn.commit()
+    cursor.close()
+
+    return redirect(url_for("admin.coupons"))
+
+
+# ---------------------------------------------------------
+# DELETE COUPON
+# ---------------------------------------------------------
+
+@admin_bp.route("/coupons/delete/<int:coupon_id>", methods=["POST"])
+def delete_coupon(coupon_id):
+
+    if not admin_coupon_access():
+        return redirect(url_for("admin.login"))
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        DELETE FROM coupons
+        WHERE id = %s
+        """,
+        (coupon_id,)
+    )
+
+    conn.commit()
+    cursor.close()
+
+    return redirect(url_for("admin.coupons"))

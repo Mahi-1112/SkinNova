@@ -28,6 +28,38 @@
             <strong>#{{ order_id }}</strong>
         </div>
 
+
+<div class="order-payment-summary">
+
+    <h3>Payment Summary</h3>
+
+    <p>
+        Subtotal:
+        <strong>₹{{ "%.2f"|format(subtotal) }}</strong>
+    </p>
+
+    {% if coupon_code %}
+    <p>
+        Coupon Applied:
+        <strong>{{ coupon_code }}</strong>
+    </p>
+    {% endif %}
+
+    <p>
+        Discount:
+        <strong>- ₹{{ "%.2f"|format(discount) }}</strong>
+    </p>
+
+    <hr>
+
+    <h4>
+        Total Payable:
+        ₹{{ "%.2f"|format(total) }}
+    </h4>
+
+</div>
+
+
         <div class="confirmation-actions">
             <a href="{{ url_for('products.products') }}" class="continue-shopping-btn">
                 <i class="bi bi-bag"></i>

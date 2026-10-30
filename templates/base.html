@@ -74,7 +74,7 @@
                    class="cart-nav-link"
                    aria-label="Shopping cart, {{ cart_item_count }} items">
 
-                    
+
                     <span>Cart</span>
 
                     {% if cart_item_count > 0 %}
@@ -87,7 +87,7 @@
             </li>
 
             <li>
-                <a href="{{ url_for('orders.orders') }}">
+                <a href="{{ url_for('orders.order_history') }}">
                     My Orders
                 </a>
             </li>
@@ -106,7 +106,7 @@
 
             {% if session.get("user_id") %}
 
-                
+
 <li>
     <a href="{{ url_for('wishlist.view_wishlist') }}">
          Wishlist

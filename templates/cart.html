@@ -1,4 +1,4 @@
-```html
+
 {% extends "base.html" %}
 
 {% block title %}Shopping Cart | SkinNova{% endblock %}
@@ -137,15 +137,88 @@
                 <strong class="sn-free-shipping">Free</strong>
             </div>
 
+            <!-- COUPON SECTION -->
+
+            <div class="sn-coupon-section">
+
+                <h3>
+                    <i class="bi bi-tag"></i> Have a coupon?
+                </h3>
+
+                {% if coupon_code %}
+
+                    <div class="sn-applied-coupon">
+                        <div>
+                            <strong>
+                                <i class="bi bi-ticket-perforated"></i>
+                                {{ coupon_code }}
+                            </strong>
+                            <p>Coupon successfully applied!</p>
+                        </div>
+
+                        <form
+                            action="{{ url_for('cart.remove_coupon') }}"
+                            method="POST"
+                        >
+                            <button type="submit" class="sn-remove-coupon">
+                                Remove
+                            </button>
+                        </form>
+                    </div>
+
+                {% else %}
+
+                    <form
+                        action="{{ url_for('cart.apply_coupon') }}"
+                        method="POST"
+                        class="sn-coupon-form"
+                    >
+                        <input
+                            type="text"
+                            name="coupon_code"
+                            placeholder="Enter coupon code"
+                            maxlength="50"
+                            required
+                        >
+
+                        <button type="submit">
+                            Apply
+                        </button>
+                    </form>
+
+                {% endif %}
+
+                {% if coupon_message %}
+                    <p class="sn-coupon-message
+                        {% if coupon_message_type == 'success' %}
+                            sn-coupon-success
+                        {% elif coupon_message_type == 'error' %}
+                            sn-coupon-error
+                        {% endif %}">
+                        {{ coupon_message }}
+                    </p>
+                {% endif %}
+
+            </div>
+
             <div class="sn-summary-divider"></div>
+
+            {% if discount > 0 %}
+
+            <div class="sn-summary-row sn-discount-row">
+                <span>Coupon Discount</span>
+                <strong>- ₹{{ "%.2f"|format(discount) }}</strong>
+            </div>
+
+            {% endif %}
 
             <div class="sn-summary-row sn-grand-total">
                 <span>Total</span>
-                <strong>₹{{ "%.2f"|format(total) }}</strong>
+                <strong>₹{{ "%.2f"|format(final_total) }}</strong>
             </div>
 
             <p class="sn-summary-note">
-                Your final payable amount may be confirmed at checkout.
+                Your coupon discount is reflected in the final total.
             </p>
 
             <a href="{{ url_for('orders.checkout') }}"
@@ -190,4 +263,3 @@
 </div>
 
 {% endblock %}
-```
