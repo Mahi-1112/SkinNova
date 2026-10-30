@@ -33,32 +33,33 @@
 
     <h3>Payment Summary</h3>
 
-    <p>
-        Subtotal:
-        <strong>₹{{ "%.2f"|format(subtotal) }}</strong>
-    </p>
+    <div class="payment-summary-details">
 
-    {% if coupon_code %}
-    <p>
-        Coupon Applied:
-        <strong>{{ coupon_code }}</strong>
-    </p>
-    {% endif %}
+        <div class="payment-row">
+            <span>Subtotal</span>
+            <strong>₹{{ "%.2f"|format(subtotal) }}</strong>
+        </div>
 
-    <p>
-        Discount:
-        <strong>- ₹{{ "%.2f"|format(discount) }}</strong>
-    </p>
+        {% if coupon_code %}
+        <div class="payment-row coupon-row">
+            <span>Coupon Applied</span>
+            <strong>{{ coupon_code }}</strong>
+        </div>
+        {% endif %}
 
-    <hr>
+        <div class="payment-row discount-row">
+            <span>Discount</span>
+            <strong>− ₹{{ "%.2f"|format(discount) }}</strong>
+        </div>
 
-    <h4>
-        Total Payable:
-        ₹{{ "%.2f"|format(total) }}
-    </h4>
+    </div>
+
+    <div class="payment-total">
+        <span>Total Payable</span>
+        <strong>₹{{ "%.2f"|format(total) }}</strong>
+    </div>
 
 </div>
-
 
         <div class="confirmation-actions">
             <a href="{{ url_for('products.products') }}" class="continue-shopping-btn">
