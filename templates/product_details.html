@@ -205,31 +205,32 @@
 
 
         <!-- ================= KEY INGREDIENTS ================= -->
-        <div class="pd-section">
+<div class="pd-section">
 
-            <h3>
+    <h3>
+        <i class="bi bi-flask"></i>
+        Key Ingredients
+    </h3>
 
-                <i class="bi bi-flask"></i>
+    <div class="pd-ingredients">
 
-                Key Ingredients
+        {% if product[7] %}
 
-            </h3>
+            {% for ingredient in product[7].split(',') %}
 
+                <span>{{ ingredient.strip() }}</span>
 
-            <div class="pd-ingredients">
+            {% endfor %}
 
-                <span>Hyaluronic Acid</span>
+        {% else %}
 
-                <span>Glycerin</span>
+            <span>Ingredient information not available.</span>
 
-                <span>Panthenol</span>
+        {% endif %}
 
-                <span>Aloe Vera Extract</span>
+    </div>
 
-                <span>Vitamin B5</span>
-
-            </div>
-
+</div>
         </div>
 
 
