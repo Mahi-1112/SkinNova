@@ -1,3 +1,9 @@
+import secrets
+import time
+
+from flask import Blueprint, render_template, request, session, redirect, url_for
+from werkzeug.security import generate_password_hash, check_password_hash
+from database.db import conn, cursor
 from flask import Blueprint, render_template, request, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from database.db import conn, cursor
@@ -205,3 +211,161 @@ def logout():
     session.clear()
 
     return redirect(url_for("home"))
+
+# ================= FORGOT PASSWORD =================
+
+@auth_bp.route("/forgot-password", methods=["GET", "POST"])
+def forgot_password():
+
+    if request.method == "GET":
+        return render_template("forgot_password.html")
+
+    email = request.form.get("email", "").strip().lower()
+
+    if not email:
+        return render_template(
+            "forgot_password.html",
+            error="Please enter your email address."
+        )
+
+    cursor.execute(
+        "SELECT id, email FROM users WHERE email = %s",
+        (email,)
+    )
+
+    user = cursor.fetchone()
+
+    if not user:
+        return render_template(
+            "forgot_password.html",
+            error="No account found with this email address."
+        )
+
+    # Generate 6-digit OTP
+    otp = str(secrets.randbelow(900000) + 100000)
+
+    # Store OTP temporarily in session
+    session["reset_user_id"] = user[0]
+    session["reset_otp"] = otp
+    session["reset_otp_expiry"] = time.time() + 300
+    session["reset_verified"] = False
+
+    # Display OTP in terminal
+    print("\n==============================")
+    print("SKINNOVA PASSWORD RESET OTP")
+    print("Email:", email)
+    print("OTP:", otp)
+    print("Valid for 5 minutes")
+    print("==============================\n")
+
+    return redirect(url_for("auth.verify_otp"))
+
+
+# ================= VERIFY OTP =================
+
+@auth_bp.route("/verify-otp", methods=["GET", "POST"])
+def verify_otp():
+
+    if "reset_otp" not in session:
+        return redirect(url_for("auth.forgot_password"))
+
+    if request.method == "GET":
+        return render_template("verify_otp.html")
+
+    entered_otp = request.form.get("otp", "").strip()
+
+    if time.time() > session.get("reset_otp_expiry", 0):
+        session.pop("reset_user_id", None)
+        session.pop("reset_otp", None)
+        session.pop("reset_otp_expiry", None)
+        session.pop("reset_verified", None)
+
+        return render_template(
+            "verify_otp.html",
+            error="OTP has expired. Please request a new one."
+        )
+
+    if entered_otp != session.get("reset_otp"):
+        return render_template(
+            "verify_otp.html",
+            error="Invalid OTP. Please try again."
+        )
+
+    session["reset_verified"] = True
+
+    return redirect(url_for("auth.reset_password"))
+
+
+# ================= RESET PASSWORD =================
+
+@auth_bp.route("/reset-password", methods=["GET", "POST"])
+def reset_password():
+
+    if not session.get("reset_verified"):
+        return redirect(url_for("auth.forgot_password"))
+
+    if request.method == "GET":
+        return render_template("reset_password.html")
+
+    password = request.form.get("password", "")
+    confirm_password = request.form.get("confirm_password", "")
+
+    if len(password) < 8:
+        return render_template(
+            "reset_password.html",
+            error="Password must be at least 8 characters long."
+        )
+
+    if not any(c.isupper() for c in password):
+        return render_template(
+            "reset_password.html",
+            error="Password must contain an uppercase letter."
+        )
+
+    if not any(c.islower() for c in password):
+        return render_template(
+            "reset_password.html",
+            error="Password must contain a lowercase letter."
+        )
+
+    if not any(c.isdigit() for c in password):
+        return render_template(
+            "reset_password.html",
+            error="Password must contain a number."
+        )
+
+    if not any(not c.isalnum() for c in password):
+        return render_template(
+            "reset_password.html",
+            error="Password must contain a special character."
+        )
+
+    if password != confirm_password:
+        return render_template(
+            "reset_password.html",
+            error="Passwords do not match."
+        )
+
+    hashed_password = generate_password_hash(password)
+
+    cursor.execute(
+        """
+        UPDATE users
+        SET password = %s
+        WHERE id = %s
+        """,
+        (hashed_password, session["reset_user_id"])
+    )
+
+    conn.commit()
+
+    # Clear reset information
+    for key in (
+        "reset_user_id",
+        "reset_otp",
+        "reset_otp_expiry",
+        "reset_verified"
+    ):
+        session.pop(key, None)
+
+    return redirect(url_for("auth.login", reset="success"))
