@@ -144,9 +144,37 @@ Open the local URL displayed in your terminal.
 
 ## Contributors
 
-This project was developed collaboratively by Mahi Rana and a project collaborator.
+SkinNova was developed collaboratively by:
 
-This repository is maintained by Mahi Rana. Contributions from the original collaboration are acknowledged.
+### Mahi Rana
+- User registration and login
+- User profile management
+- Skin result calculation
+- Product recommendation functionality
+- Wishlist management
+- Allergy management
+- Admin user management
+- Coupon management
+
+### Palak Nakrani
+- Skin assessment and quiz
+- Product listing and product details
+- Cart management
+- Checkout and order creation
+- Order history and confirmation
+- Admin product management
+- Admin order management
+
+### Shared Contributions
+Both contributors collaborated on:
+- Admin authentication and dashboard
+- Database design and connectivity
+- Frontend design and styling
+- Project documentation and testing
+
+**Repository maintained by:** [Mahi Rana](https://github.com/Mahi-1112)
+
+**Collaborator:** [Palak Nakrani](https://github.com/palaknakrani5)
 
 ## License
 
